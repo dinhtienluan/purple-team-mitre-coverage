@@ -1,0 +1,5 @@
+# MITRE ATT&CK Navigator Layers
+
+Thành viên 05 lưu các file xuất từ `https://mitre-attack.github.io/attack-navigator/` vào thư mục này:
+* `round1-layer.json` + `round1-heatmap.png` (Trước cải tiến — Baseline)
+* `round2-layer.json` + `round2-heatmap.png` (Sau khi viết Custom Rules)

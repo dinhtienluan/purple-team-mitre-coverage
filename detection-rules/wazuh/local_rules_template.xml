@@ -1,0 +1,57 @@
+<!--
+  Wazuh Custom Rules Template - Purple Teaming Project (Thành viên 04)
+  Lưu ý trước khi deploy lên /var/ossec/etc/rules/local_rules.xml:
+  1. Kiểm tra lại <if_sid> hoặc <if_group> theo log thực tế trong Wazuh archives/alerts của lab bạn
+     (dùng công cụ `wazuh-logtest` trên Wazuh Manager để test khớp rule).
+  2. Đảm bảo mỗi rule đều gắn đúng thẻ <mitre><id>Txxxx</id></mitre> để hiện lên MITRE Dashboard.
+-->
+
+<group name="purple_team,custom_c2,">
+
+  <!-- TS-02 (#174): Phát hiện PowerShell chạy tham số EncodedCommand / Hidden Window -->
+  <rule id="100101" level="10">
+    <!-- Xác minh if_sid Sysmon Event 1 trong lab (thường là 61603 trên Wazuh mặc định) -->
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)powershell\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(-enc|-encodedcommand|-e\s+[A-Za-z0-9+/=]{20,}|-w\s+hidden)</field>
+    <description>PurpleTeam [TS-02]: Suspicious Encoded or Hidden PowerShell Execution</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+  <!-- TS-04 (#215-sim): Phát hiện Named Pipe đặc trưng Cobalt Strike (msagent_*) -->
+  <rule id="100102" level="12">
+    <!-- Xác minh if_group / if_sid cho Sysmon Event 17 & 18 (PipeEvent) trong lab -->
+    <if_group>sysmon_eid17_detections|sysmon_eid18_detections|windows_sysmon</if_group>
+    <field name="win.eventdata.pipeName" type="pcre2">(?i)\\msagent_[a-zA-Z0-9_-]+</field>
+    <description>PurpleTeam [TS-04]: Cobalt Strike-style Named Pipe Detected (msagent_*)</description>
+    <mitre>
+      <id>T1090.001</id>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+  <!-- TS-05 (#217): Phát hiện Web Shell (tài khoản web server thực thi lệnh shell hệ thống) -->
+  <rule id="100103" level="12">
+    <!-- Điều chỉnh rule dựa theo nguồn log Linux Auditd / Sysmon for Linux của lab -->
+    <if_group>audit|syslog|web</if_group>
+    <match type="pcre2">(?i)(www-data|apache|nginx|httpd).*(/bin/sh|/bin/bash|whoami|uname|/etc/passwd)</match>
+    <description>PurpleTeam [TS-05]: Potential Web Shell Command Execution from Web Service User</description>
+    <mitre>
+      <id>T1505.003</id>
+      <id>T1059.004</id>
+    </mitre>
+  </rule>
+
+  <!-- TS-07 (#220): Phát hiện tiến trình chạy tunnel outbound (VD: chisel) -->
+  <rule id="100104" level="10">
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(chisel.*client|R:socks|socat.*OPENSSL)</field>
+    <description>PurpleTeam [TS-07]: Potential Encrypted Outbound Tunnelling Tool Executed</description>
+    <mitre>
+      <id>T1572</id>
+    </mitre>
+  </rule>
+
+</group>

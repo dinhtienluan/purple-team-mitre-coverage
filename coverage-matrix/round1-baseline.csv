@@ -1,0 +1,8 @@
+Test_ID,PDF_Ref,Scenario_Name,MITRE_Tactic,MITRE_Technique_ID,Data_Source_Checked,Telemetry_Present,Alert_Triggered,Coverage_Score_0_to_3,Wazuh_or_Suricata_Rule_ID,Gap_Analysis_Notes
+TS-01,#1,Credential Phishing (GoPhish + MailHog),Initial Access,T1566.002,MailHog / Web Landing Log,,,,,Dien ket qua Vong 1 vao day
+TS-02,#174,PowerShell Abuse (EncodedCommand),Execution,T1059.001,Sysmon EID 1 + PS EID 4104,,,,,Dien ket qua Vong 1 vao day
+TS-03,#216,Sliver C2 (HTTPS Beacon),Command and Control,T1071.001 / T1573.002,Sysmon EID 3 + Suricata TLS,,,,,Dien ket qua Vong 1 vao day
+TS-04,#215-sim,Cobalt Strike TTP Sim (Named Pipe msagent_*),Command and Control,T1090.001 / T1071.001,Sysmon EID 17-18 + EID 3,,,,,Dien ket qua Vong 1 vao day
+TS-05,#217,Web Shell C2 (PHP),Persistence / Execution,T1505.003 / T1059.004,Web Access Log + FIM + Auditd,,,,,Dien ket qua Vong 1 vao day
+TS-06,#218,DNS Tunnelling C2 (dnscat2),Command and Control,T1071.004,Suricata DNS + Sysmon EID 22,,,,,Dien ket qua Vong 1 vao day
+TS-07,#220,Encrypted Outbound Tunnel (Chisel),Command and Control,T1572,Suricata Flow/TLS + Sysmon EID 3,,,,,Dien ket qua Vong 1 vao day
