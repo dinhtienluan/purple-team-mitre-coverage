@@ -1,6 +1,6 @@
 # Nhật ký Thực thi Tấn công — Red Team 1 (Vòng [1/2])
 
-* **Người thực hiện:** Person 02
+* **Người thực hiện:** Person 02 — Nguyễn Đức Mạnh
 * **Ngày chạy:** `YYYY-MM-DD`
 * **Múi giờ đồng bộ với SIEM:** `UTC+7`
 * **IP Attacker (Kali):** `192.168.x.x` | **IP Victim (Windows):** `192.168.x.y`

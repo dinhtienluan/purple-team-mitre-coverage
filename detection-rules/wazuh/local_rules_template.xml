@@ -1,5 +1,5 @@
 <!--
-  Wazuh Custom Rules Template - Purple Teaming Project (Person 01 - Bạn)
+  Wazuh Custom Rules Template - Purple Teaming Project (Person 01 - Đinh Tiến Luân)
   Lưu ý trước khi deploy lên /var/ossec/etc/rules/local_rules.xml:
   1. Kiểm tra lại <if_sid> hoặc <if_group> theo log thực tế trong Wazuh archives/alerts của lab bạn
      (dùng công cụ `/var/ossec/bin/wazuh-logtest` trên Wazuh Manager để test khớp rule).

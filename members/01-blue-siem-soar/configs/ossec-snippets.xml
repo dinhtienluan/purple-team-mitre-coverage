@@ -4,7 +4,7 @@
 -->
 
 <!-- ======================================================================
-     PHẦN 1: DÁN VÀO WINDOWS VICTIM AGENT (Person 02)
+     PHẦN 1: DÁN VÀO WINDOWS VICTIM AGENT (Person 02 - Nguyễn Đức Mạnh)
      Đường dẫn: C:\Program Files (x86)\ossec-agent\ossec.conf (bên trong <ossec_config>)
      Yêu cầu: Đã cài Sysmon & bật PowerShell Script Block Logging (4104)
      ====================================================================== -->
@@ -20,7 +20,7 @@
 
 
 <!-- ======================================================================
-     PHẦN 2: DÁN VÀO LINUX VICTIM AGENT (Person 03 - Máy chạy Suricata & Docker DVWA)
+     PHẦN 2: DÁN VÀO LINUX VICTIM AGENT (Person 03 - Vũ Nhật Cường: Suricata & Docker DVWA)
      Đường dẫn: /var/ossec/etc/ossec.conf (bên trong <ossec_config>)
      ====================================================================== -->
 <localfile>
@@ -35,7 +35,7 @@
 
 
 <!-- ======================================================================
-     PHẦN 3: DÁN VÀO WAZUH MANAGER (Person 01 - CHO SPRINT 3: SOAR ACTIVE RESPONSE)
+     PHẦN 3: DÁN VÀO WAZUH MANAGER (Person 01 - Đinh Tiến Luân: SOAR ACTIVE RESPONSE)
      Đường dẫn bên trong container/server Manager: /var/ossec/etc/ossec.conf
      Lưu ý: Luôn thêm IP máy quản trị / Wazuh vào <white_list> trong <global>
      để tránh tự khóa nhầm khi thử nghiệm!

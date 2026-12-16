@@ -1,4 +1,4 @@
-# Suricata Custom Rules Template - Purple Teaming Project (Person 01 viết, Person 03 nạp lên Suricata)
+# Suricata Custom Rules Template - Purple Teaming Project (Person 01 Đinh Tiến Luân viết, Person 03 Vũ Nhật Cường nạp lên Suricata)
 # Lưu ý: Cập nhật $HOME_NET / $EXTERNAL_NET trong suricata.yaml cho đúng dải IP lab của nhóm.
 # Kiểm tra cú pháp trước khi chạy bằng lệnh: sudo suricata -T -c /etc/suricata/suricata.yaml
 

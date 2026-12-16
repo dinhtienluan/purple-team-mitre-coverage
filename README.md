@@ -33,20 +33,20 @@ Chi tiết xem tại [scenarios/TEST_MATRIX.md](scenarios/TEST_MATRIX.md).
 
 ## 3. Phân công 5 Thành viên (Person 1 nắm toàn bộ Blue Team + SIEM/SOAR)
 
-| Person | Vai trò | Nhiệm vụ cốt lõi | Thư mục làm việc |
-| :---: | :--- | :--- | :--- |
-| **01** | **Blue Team, Wazuh SIEM & SOAR Lead** *(Bạn)* | Dựng Wazuh SIEM + cấu hình nhận log, viết toàn bộ Custom Rules (Wazuh & Suricata), bật SOAR Active Response, điều tra Alert & test FP. | `members/01-blue-siem-soar/` & `detection-rules/` |
-| **02** | **Red Team 1 + Windows Victim** | Chuẩn bị Windows Victim (Sysmon + PS 4104 + Agent trỏ về 01) và chạy `TS-01..04` + test thao tác sạch. | `members/02-red-team-endpoint/` |
-| **03** | **Red Team 2 + Linux Web/Mail Victim** | Chạy Docker DVWA + MailHog (+ Suricata/Agent trỏ về 01) và chạy `TS-05..07` + test thao tác sạch. | `members/03-red-team-network-web/` |
-| **04** | **Purple Playbook & Forensics Analyst** | Điều phối lịch test, quản lý `TEST_MATRIX.md`, đối chiếu L1/L2 Checks, TP/FP/BP & Containment theo PDF *SOC Playbook*, viết phần Thực nghiệm trong Báo cáo. | `members/04-purple-playbook-forensics/` & `scenarios/` |
-| **05** | **Coverage Matrix & Presentation Lead** | Chấm điểm độ phủ `0–3` Vòng 1 & Vòng 2, xuất 2 Heatmap trên MITRE ATT&CK Navigator, tổng hợp Báo cáo & làm Slide/Demo. | `members/05-coverage-matrix-report/`, `coverage-matrix/`, `docs/` |
+| Person | Họ và tên | Vai trò | Nhiệm vụ cốt lõi | Thư mục làm việc |
+| :---: | :--- | :--- | :--- | :--- |
+| **01** | **Đinh Tiến Luân** | **Blue Team, Wazuh SIEM & SOAR Lead** | Dựng Wazuh SIEM + cấu hình nhận log, viết toàn bộ Custom Rules (Wazuh & Suricata), bật SOAR Active Response, điều tra Alert & test FP. | `members/01-blue-siem-soar/` & `detection-rules/` |
+| **02** | **Nguyễn Đức Mạnh** | **Red Team 1 + Windows Victim** | Chuẩn bị Windows Victim (Sysmon + PS 4104 + Agent trỏ về Luân) và chạy `TS-01..04` + test thao tác sạch. | `members/02-red-team-endpoint/` |
+| **03** | **Vũ Nhật Cường** | **Red Team 2 + Linux Web/Mail Victim** | Chạy Docker DVWA + MailHog (+ Suricata/Agent trỏ về Luân) và chạy `TS-05..07` + test thao tác sạch. | `members/03-red-team-network-web/` |
+| **04** | **Lương Thị Phượng** | **Purple Playbook & Forensics Analyst** | Điều phối lịch test, quản lý `TEST_MATRIX.md`, đối chiếu L1/L2 Checks, TP/FP/BP & Containment theo PDF *SOC Playbook*, viết phần Thực nghiệm trong Báo cáo. | `members/04-purple-playbook-forensics/` & `scenarios/` |
+| **05** | **Vũ Hoàng Anh** | **Coverage Matrix & Presentation Lead** | Chấm điểm độ phủ `0–3` Vòng 1 & Vòng 2, xuất 2 Heatmap trên MITRE ATT&CK Navigator, tổng hợp Báo cáo & làm Slide/Demo. | `members/05-coverage-matrix-report/`, `coverage-matrix/`, `docs/` |
 
 ---
 
 ## 4. Lộ trình Sprint (3 Tuần)
 
 * **Sprint 1 (Tuần 1):** Dựng Lab & Telemetry, chuẩn bị công cụ Red Team, chốt Test Matrix → [sprints/sprint-1-lab-and-baseline.md](sprints/sprint-1-lab-and-baseline.md)
-* **Sprint 2 (Tuần 2):** Chạy tấn công Vòng 1 (Baseline), tìm Gap, Person 01 viết Custom Rules & test FP → [sprints/sprint-2-attack-and-detection.md](sprints/sprint-2-attack-and-detection.md)
+* **Sprint 2 (Tuần 2):** Chạy tấn công Vòng 1 (Baseline), tìm Gap, Person 01 (Đinh Tiến Luân) viết Custom Rules & test FP → [sprints/sprint-2-attack-and-detection.md](sprints/sprint-2-attack-and-detection.md)
 * **Sprint 3 (Tuần 3):** Bật SOAR Active Response, Re-test Vòng 2, xuất Coverage Matrix (Before vs After), hoàn thiện báo cáo & demo → [sprints/sprint-3-matrix-and-report.md](sprints/sprint-3-matrix-and-report.md)
 
 Bảng theo dõi tổng hợp: [sprints/SPRINT_BOARD.md](sprints/SPRINT_BOARD.md)

@@ -1,5 +1,5 @@
 ## Mô tả thay đổi
-- Role của bạn: `[01-Blue-SIEM-SOAR / 02-Red1 / 03-Red2 / 04-Playbook-Forensics / 05-Coverage-Matrix]`
+- Thành viên (Role): `[01-Đinh Tiến Luân (Blue) / 02-Nguyễn Đức Mạnh (Red 1) / 03-Vũ Nhật Cường (Red 2) / 04-Lương Thị Phượng (Playbook) / 05-Vũ Hoàng Anh (Matrix)]`
 - Sprint: `[Sprint 1 / Sprint 2 / Sprint 3]`
 - Kịch bản liên quan (nếu có): `TS-01 .. TS-07`
 

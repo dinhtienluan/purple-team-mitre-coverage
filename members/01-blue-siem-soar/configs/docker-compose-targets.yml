@@ -1,5 +1,5 @@
 # Docker Compose cho 2 Target nội bộ: DVWA (TS-05 Web Shell) & MailHog (TS-01 Phishing)
-# Person 03 chạy trên máy Linux Victim: docker compose -f docker-compose-targets.yml up -d
+# Person 03 (Vũ Nhật Cường) chạy trên máy Linux Victim: docker compose -f docker-compose-targets.yml up -d
 
 services:
   dvwa:

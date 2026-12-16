@@ -1,4 +1,4 @@
-# Hướng Dẫn Tự Tay Dựng Wazuh SIEM, Telemetry & SOAR (Dành cho Person 01)
+# Hướng Dẫn Tự Tay Dựng Wazuh SIEM, Telemetry & SOAR (Person 01 — Đinh Tiến Luân)
 
 Tài liệu này chia làm 5 chặng nhỏ. Làm xong chặng nào kiểm tra sống ngay chặng đó.
 
@@ -9,7 +9,7 @@ Tài liệu này chia làm 5 chặng nhỏ. Làm xong chặng nào kiểm tra s�
 ### Yêu cầu máy ảo Ubuntu Server (22.04 hoặc 24.04)
 * **RAM tối thiểu:** `6 GB` (khuyên dùng `8 GB` để OpenSearch/Wazuh Indexer không bị crash).
 * **Ổ cứng:** `40–50 GB`.
-* **Mạng:** Đặt chế độ **Bridged** (nếu làm cùng mạng LAN) hoặc dùng **NAT Network / ZeroTier** sao cho các máy của `02` và `03` ping được tới IP máy này.
+* **Mạng:** Đặt chế độ **Bridged** (nếu làm cùng mạng LAN) hoặc dùng **NAT Network / ZeroTier** sao cho các máy của **02 (Mạnh)** và **03 (Cường)** ping được tới IP máy này.
 
 ### Các bước chạy trên Ubuntu Server
 1. **Cài Docker & Docker Compose** (nếu chưa có), kiểm tra bằng `docker compose version`.
@@ -36,21 +36,21 @@ Tài liệu này chia làm 5 chặng nhỏ. Làm xong chặng nào kiểm tra s�
 
 ---
 
-## Chặng 2: Hướng dẫn Person 02 & 03 nối Agent về Wazuh của bạn
+## Chặng 2: Hướng dẫn Person 02 (Nguyễn Đức Mạnh) & Person 03 (Vũ Nhật Cường) nối Agent về Wazuh của bạn
 
-Gửi **IP Wazuh Server** của bạn cho `02` và `03`, kèm hướng dẫn nhanh:
+Gửi **IP Wazuh Server** của bạn cho **02 (Mạnh)** và **03 (Cường)**, kèm hướng dẫn nhanh:
 
-### Cho Person 02 (Windows 10/11 Victim)
+### Cho Person 02 — Nguyễn Đức Mạnh (Windows 10/11 Victim)
 1. Tải **Sysmon** (Sysinternals) và file config **SwiftOnSecurity** (`sysmonconfig-export.xml`), chạy PowerShell **Administrator**:
    ```powershell
    .\Sysmon64.exe -accepteula -i sysmonconfig-export.xml
    ```
 2. Bật **PowerShell Script Block Logging (Event ID 4104)**:
    * Mở `gpedit.msc` → *Computer Configuration → Administrative Templates → Windows Components → Windows PowerShell* → bật **Turn on PowerShell Script Block Logging**.
-3. Trên Wazuh Dashboard của bạn, vào **Agents → Deploy new agent**, chọn Windows MSI → gửi lệnh cài cho `02` chạy trên Windows Victim.
-4. `02` copy **Phần 1** trong [ossec-snippets.xml](ossec-snippets.xml) dán vào cuối khối `<ossec_config>` của `C:\Program Files (x86)\ossec-agent\ossec.conf`, rồi chạy `Restart-Service WazuhSvc`.
+3. Trên Wazuh Dashboard của bạn, vào **Agents → Deploy new agent**, chọn Windows MSI → gửi lệnh cài cho **Mạnh** chạy trên Windows Victim.
+4. **Mạnh** copy **Phần 1** trong [ossec-snippets.xml](ossec-snippets.xml) dán vào cuối khối `<ossec_config>` của `C:\Program Files (x86)\ossec-agent\ossec.conf`, rồi chạy `Restart-Service WazuhSvc`.
 
-### Cho Person 03 (Ubuntu Victim: DVWA + MailHog + Suricata)
+### Cho Person 03 — Vũ Nhật Cường (Ubuntu Victim: DVWA + MailHog + Suricata)
 1. Chạy DVWA + MailHog bằng file [docker-compose-targets.yml](docker-compose-targets.yml):
    ```bash
    docker compose -f docker-compose-targets.yml up -d
@@ -70,8 +70,8 @@ Gửi **IP Wazuh Server** của bạn cho `02` và `03`, kèm hướng dẫn nha
 
 Bạn kiểm tra 3 thứ trên Wazuh Dashboard:
 1. **Endpoints Summary:** Thấy cả 2 Agent (`Windows-Victim`, `Linux-Victim`) hiện **Active** (xanh).
-2. **Test Endpoint Windows:** Nhờ `02` mở PowerShell gõ `whoami` → vào **Discover** tìm `data.win.system.eventID: 1` và `4104` thấy log hiện lên trong < 30 giây.
-3. **Test Mạng/Web:** Nhờ `03` thử `curl http://<IP_Linux>:8080` → thấy log Suricata hoặc log hệ thống đổ về Wazuh Discover.
+2. **Test Endpoint Windows:** Nhờ **02 (Mạnh)** mở PowerShell gõ `whoami` → vào **Discover** tìm `data.win.system.eventID: 1` và `4104` thấy log hiện lên trong < 30 giây.
+3. **Test Mạng/Web:** Nhờ **03 (Cường)** thử `curl http://<IP_Linux>:8080` → thấy log Suricata hoặc log hệ thống đổ về Wazuh Discover.
 
 ---
 

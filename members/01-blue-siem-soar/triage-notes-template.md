@@ -1,4 +1,4 @@
-# Sổ tay Điều tra SOC & Phân tích TP / FP / BP (Person 01)
+# Sổ tay Điều tra SOC & Phân tích TP / FP / BP (Person 01 — Đinh Tiến Luân)
 
 Tham chiếu trực tiếp từ `SOC Investigation Playbook` cho 7 bài kiểm thử.
 

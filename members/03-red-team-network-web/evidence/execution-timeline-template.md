@@ -1,6 +1,6 @@
 # Nhật ký Thực thi Tấn công — Red Team 2 (Vòng [1/2])
 
-* **Người thực hiện:** Person 03
+* **Người thực hiện:** Person 03 — Vũ Nhật Cường
 * **Ngày chạy:** `YYYY-MM-DD`
 * **Múi giờ đồng bộ với SIEM:** `UTC+7`
 * **IP Attacker (Kali):** `192.168.x.x` | **IP Web/Victim:** `192.168.x.z`
