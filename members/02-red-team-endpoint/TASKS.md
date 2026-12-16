@@ -1,4 +1,4 @@
-# Nhiệm vụ Thành viên 02: Red Team 1 (Phishing → Endpoint C2)
+# Nhiệm vụ Person 02: Red Team 1 + Windows Victim
 
 * **Kịch bản phụ trách:** `TS-01 (#1 Credential Phishing)`, `TS-02 (#174 PowerShell Abuse)`, `TS-03 (#216 Sliver C2)`, `TS-04 (#215 Cobalt Strike TTP Sim)`
 * **Thư mục sở hữu:** `members/02-red-team-endpoint/`
@@ -6,21 +6,21 @@
 
 ---
 
-## Sprint 1: Cài Công cụ & Chuẩn bị Payload (Tuần 1)
-- [ ] **TS-01 (`#1`):** Cài **GoPhish** trên Kali; kết nối SMTP tới **MailHog** (`<IP_Docker>:1025`); tạo 1 email template + 1 landing page giả mạo trang đăng nhập.
-- [ ] **TS-02 (`#174`):** Tạo lệnh PowerShell mã hóa Base64 (`powershell.exe -nop -w hidden -EncodedCommand ...`) để tải/chạy script an toàn trong lab.
-- [ ] **TS-03 (`#216`):** Cài **Sliver C2** trên Kali; tạo HTTPS listener và generate implant `.exe` chạy trên Windows Victim; kiểm tra session beacon kết nối về Kali ổn định.
-- [ ] **TS-04 (`#215-sim`):** Viết script PowerShell (hoặc dùng Atomic Red Team) mô phỏng 2 dấu hiệu đặc trưng của Cobalt Strike trong PDF trang 69:
-  - [ ] Tạo Named Pipe `\\.\pipe\msagent_demo`.
-  - [ ] Gửi HTTP request định kỳ (beacon cadence cố định mỗi 10s–30s).
-- [ ] Viết file hướng dẫn tái lập lệnh (`playbook-red1.md`) nhưng **không push file `.exe` hay database nhạy cảm** lên Git.
+## Sprint 1: Dựng Windows Victim & Cài Công cụ Red (Tuần 1)
+- [ ] Dựng máy **Windows 10/11 Victim**:
+  - [ ] Cài **Sysmon** (`Sysmon64.exe -accepteula -i sysmonconfig-export.xml`).
+  - [ ] Bật **PowerShell Script Block Logging (Event ID 4104)** trong `gpedit.msc`.
+  - [ ] Cài **Wazuh Agent** trỏ về IP Wazuh Server của `01`, dán Phần 1 của `ossec-snippets.xml` vào `ossec.conf` và restart service.
+- [ ] Trên **Kali Linux**:
+  - [ ] **TS-01 (`#1`):** Cài **GoPhish**, kết nối SMTP tới MailHog của `03` (`<IP_Linux>:1025`), tạo email + landing page giả.
+  - [ ] **TS-02 (`#174`):** Tạo lệnh `powershell.exe -nop -w hidden -EncodedCommand ...`.
+  - [ ] **TS-03 (`#216`):** Cài **Sliver C2**, tạo HTTPS listener và generate implant `.exe` test thử beacon về Kali.
+  - [ ] **TS-04 (`#215-sim`):** Viết script PowerShell tạo Named Pipe `\\.\pipe\msagent_demo` + HTTP beacon loop.
 
-## Sprint 2: Chạy Vòng 1 (Baseline) (Tuần 2)
-- [ ] Chạy tuần tự `TS-01` → `TS-02` → `TS-03` → `TS-04` theo đúng lịch với cả nhóm (mỗi bài cách nhau 2–3 phút).
-- [ ] Ghi chính xác từng mốc **Start Time / End Time (theo giờ hệ thống của SIEM)**, IP nguồn/đích, lệnh thực thi vào `evidence/execution-timeline-r1.md`.
-- [ ] Phối hợp với Blue Team (04) chạy thử 1–2 lệnh PowerShell sạch (admin bình thường) để kiểm tra False Positive.
+## Sprint 2: Chạy Vòng 1 & Test Thao tác Sạch (Tuần 2)
+- [ ] Chạy tuần tự `TS-01` → `TS-04` (cách nhau 2–3 phút), ghi `Start Time` / `End Time` chuẩn đến giây vào `evidence/execution-timeline-r1.md`.
+- [ ] Phối hợp với `01` chạy thử 1–2 lệnh PowerShell admin sạch để test False Positive.
 
-## Sprint 3: Re-test Vòng 2 & Hoàn thiện Bằng chứng (Tuần 3)
-- [ ] Chạy lại đúng 4 kịch bản `TS-01 .. TS-04` sau khi Blue Team bật rule mới.
-- [ ] Ghi nhật ký Vòng 2 vào `evidence/execution-timeline-r2.md`.
-- [ ] Chụp screenshot màn hình Kali (GoPhish dashboard, Sliver session beacon) cho Slide & Báo cáo.
+## Sprint 3: Snapshot & Re-test Vòng 2 (Tuần 3)
+- [ ] Revert snapshot máy Windows Victim về trạng thái sạch trước khi chạy Vòng 2.
+- [ ] Chạy lại `TS-01 .. TS-04`, ghi timeline Vòng 2 và chụp ảnh GoPhish / Sliver session cho Slide.

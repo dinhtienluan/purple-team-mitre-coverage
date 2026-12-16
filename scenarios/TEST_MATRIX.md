@@ -15,6 +15,6 @@ Bảng dùng chung cho toàn bộ 5 thành viên. Nguồn kịch bản tham chi�
 ---
 
 ## Quy ước phối hợp khi chạy Test
-1. Trước mỗi buổi chạy (Vòng 1 & Vòng 2), đồng bộ đồng hồ giữa Kali, Victim và Wazuh Server (`NTP` / `timedatectl`).
+1. Trước mỗi buổi chạy (Vòng 1 & Vòng 2), đồng bộ đồng hồ giữa Kali, Victim và Wazuh Server (`NTP` / `timedatectl`, múi giờ `UTC+7`).
 2. Mỗi `TS-0x` chạy cách nhau **tối thiểu 2–3 phút** để tránh log chồng chéo.
-3. Red Team điền ngay `Start Time` / `End Time` vào file timeline; Blue Team dựa vào khung giờ đó để truy vết.
+3. Red Team điền ngay `Start Time` / `End Time` vào file timeline; Blue Team (Person 01) dựa vào khung giờ đó để truy vết.

@@ -17,9 +17,6 @@
 2. Chọn **Create New Layer** → **Enterprise**.
 3. Với mỗi Technique ID trong `round1-baseline.csv` (và sau đó là `round2-improved.csv`):
    * Tìm mã kỹ thuật (VD: `T1059.001`, `T1071.004`, `T1505.003`...).
-   * Bấm **Assign Score** (nhập `0`, `1`, `2`, hoặc `3`) và ghi chú tên kịch bản vào phần **Comment** (VD: `TS-02: Encoded PowerShell - Alerted by Wazuh Rule 100101`).
-4. Thiết lập **Color Setup** trong thanh công cụ trên cùng:
-   * Low value = `0` (`#e74c3c`), Mid = `1` (`#f1c40f`), High = `3` (`#27ae60`).
-5. Xuất kết quả:
-   * Bấm **Download Layer as JSON** → lưu vào `coverage-matrix/navigator-layers/round1-layer.json` và `round2-layer.json`.
-   * Bấm **Export to SVG/Screenshot** → lưu ảnh để chèn vào Báo cáo & Slide.
+   * Bấm **Assign Score** (nhập `0`, `1`, `2`, hoặc `3`) và ghi chú tên kịch bản vào phần **Comment**.
+4. Thiết lập **Color Setup** trên thanh công cụ: Low = `0` (`#e74c3c`), Mid = `1` (`#f1c40f`), High = `3` (`#27ae60`).
+5. Bấm **Download Layer as JSON** + **Export to SVG/Screenshot** lưu vào `coverage-matrix/navigator-layers/`.

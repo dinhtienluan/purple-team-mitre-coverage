@@ -1,8 +1,8 @@
 <!--
-  Wazuh Custom Rules Template - Purple Teaming Project (Thành viên 04)
+  Wazuh Custom Rules Template - Purple Teaming Project (Person 01 - Bạn)
   Lưu ý trước khi deploy lên /var/ossec/etc/rules/local_rules.xml:
   1. Kiểm tra lại <if_sid> hoặc <if_group> theo log thực tế trong Wazuh archives/alerts của lab bạn
-     (dùng công cụ `wazuh-logtest` trên Wazuh Manager để test khớp rule).
+     (dùng công cụ `/var/ossec/bin/wazuh-logtest` trên Wazuh Manager để test khớp rule).
   2. Đảm bảo mỗi rule đều gắn đúng thẻ <mitre><id>Txxxx</id></mitre> để hiện lên MITRE Dashboard.
 -->
 
@@ -34,7 +34,7 @@
 
   <!-- TS-05 (#217): Phát hiện Web Shell (tài khoản web server thực thi lệnh shell hệ thống) -->
   <rule id="100103" level="12">
-    <!-- Điều chỉnh rule dựa theo nguồn log Linux Auditd / Sysmon for Linux của lab -->
+    <!-- Điều chỉnh rule dựa theo nguồn log Linux Auditd / Sysmon for Linux / Suricata của lab -->
     <if_group>audit|syslog|web</if_group>
     <match type="pcre2">(?i)(www-data|apache|nginx|httpd).*(/bin/sh|/bin/bash|whoami|uname|/etc/passwd)</match>
     <description>PurpleTeam [TS-05]: Potential Web Shell Command Execution from Web Service User</description>

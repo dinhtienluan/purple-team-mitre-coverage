@@ -1,6 +1,6 @@
 # Purple Teaming Lab: Mapping Test Scenarios to MITRE ATT&CK & Building a Detection Coverage Matrix
 
-Dự án môn học xây dựng môi trường giả lập tấn công – phòng thủ (**Purple Teaming**) dựa trên bộ kịch bản từ *SOC Investigation Playbook*, ánh xạ sang chuẩn **MITRE ATT&CK**, đo lường độ phủ phát hiện của hệ thống SOC (**Wazuh + Suricata + Sysmon**), viết Custom Rules để lấp khoảng trống (*Detection Gaps*) và xuất **Detection Coverage Matrix** trước – sau cải tiến.
+Dự án môn học xây dựng môi trường giả lập tấn công – phòng thủ (**Purple Teaming**) dựa trên bộ kịch bản từ *SOC Investigation Playbook*, ánh xạ sang chuẩn **MITRE ATT&CK**, đo lường độ phủ phát hiện của hệ thống SOC (**Wazuh SIEM + Suricata + Sysmon**), viết Custom Rules + **SOAR (Active Response)** để lấp khoảng trống (*Detection Gaps*) và xuất **Detection Coverage Matrix** trước – sau cải tiến.
 
 ---
 
@@ -8,10 +8,10 @@ Dự án môn học xây dựng môi trường giả lập tấn công – phòn
 
 | Thành phần | Công cụ đề xuất | Mục đích |
 | :--- | :--- | :--- |
-| **SIEM Trung tâm** | **Wazuh** (Manager + Dashboard) | Thu thập log tập trung, phân tích rule, dashboard MITRE ATT&CK |
-| **Network IDS/Monitoring** | **Suricata** hoặc **Zeek** | Giám sát DNS tunneling, TLS/JA3, traffic tunnel qua port lạ |
+| **SIEM + SOAR** | **Wazuh** (Manager + Indexer + Dashboard + Active Response) | Thu thập log tập trung, viết rule, phản ứng tự động (SOAR) & MITRE Dashboard |
+| **Network IDS** | **Suricata** | Giám sát DNS tunneling, TLS/JA3, traffic tunnel qua port lạ |
 | **Victim Endpoint (Windows)** | Windows 10/11 + **Sysmon** + **Wazuh Agent** | Ghi nhận Process (EID 1), Network (EID 3), Named Pipe (EID 17/18), DNS (EID 22), PowerShell (4104) |
-| **Victim Web & Mail (Linux/Docker)** | **DVWA / PHP App** + **MailHog** + **Wazuh Agent** | Môi trường mục tiêu cho Web Shell C2 và nhận email Phishing nội bộ |
+| **Victim Web & Mail (Linux/Docker)** | **DVWA** + **MailHog** + **Wazuh Agent** | Môi trường mục tiêu cho Web Shell C2 và nhận email Phishing nội bộ |
 | **Attacker Machine** | **Kali Linux** (GoPhish, Sliver, dnscat2, Chisel, Atomic Red Team) | Thực thi các kịch bản kiểm thử Red Team |
 | **Visualization** | **MITRE ATT&CK Navigator** | Xuất bản đồ nhiệt độ phủ (Before vs After) |
 
@@ -31,23 +31,23 @@ Chi tiết xem tại [scenarios/TEST_MATRIX.md](scenarios/TEST_MATRIX.md).
 
 ---
 
-## 3. Phân công 5 Thành viên
+## 3. Phân công 5 Thành viên (Person 1 nắm toàn bộ Blue Team + SIEM/SOAR)
 
-| Mã | Vai trò | Thư mục làm việc |
-| :---: | :--- | :--- |
-| **01** | **Infra & Telemetry Lead** | `members/01-infra-telemetry-lead/` |
-| **02** | **Red Team 1 (Phishing → Endpoint C2)** | `members/02-red-team-endpoint/` |
-| **03** | **Red Team 2 (Web Shell & Covert C2)** | `members/03-red-team-network-web/` |
-| **04** | **Blue Team / Detection Engineer** | `members/04-blue-team-detection/` & `detection-rules/` |
-| **05** | **Purple Lead & Coverage Matrix** | `members/05-purple-lead-matrix/`, `coverage-matrix/`, `docs/` |
+| Person | Vai trò | Nhiệm vụ cốt lõi | Thư mục làm việc |
+| :---: | :--- | :--- | :--- |
+| **01** | **Blue Team, Wazuh SIEM & SOAR Lead** *(Bạn)* | Dựng Wazuh SIEM + cấu hình nhận log, viết toàn bộ Custom Rules (Wazuh & Suricata), bật SOAR Active Response, điều tra Alert & test FP. | `members/01-blue-siem-soar/` & `detection-rules/` |
+| **02** | **Red Team 1 + Windows Victim** | Chuẩn bị Windows Victim (Sysmon + PS 4104 + Agent trỏ về 01) và chạy `TS-01..04` + test thao tác sạch. | `members/02-red-team-endpoint/` |
+| **03** | **Red Team 2 + Linux Web/Mail Victim** | Chạy Docker DVWA + MailHog (+ Suricata/Agent trỏ về 01) và chạy `TS-05..07` + test thao tác sạch. | `members/03-red-team-network-web/` |
+| **04** | **Purple Playbook & Forensics Analyst** | Điều phối lịch test, quản lý `TEST_MATRIX.md`, đối chiếu L1/L2 Checks, TP/FP/BP & Containment theo PDF *SOC Playbook*, viết phần Thực nghiệm trong Báo cáo. | `members/04-purple-playbook-forensics/` & `scenarios/` |
+| **05** | **Coverage Matrix & Presentation Lead** | Chấm điểm độ phủ `0–3` Vòng 1 & Vòng 2, xuất 2 Heatmap trên MITRE ATT&CK Navigator, tổng hợp Báo cáo & làm Slide/Demo. | `members/05-coverage-matrix-report/`, `coverage-matrix/`, `docs/` |
 
 ---
 
 ## 4. Lộ trình Sprint (3 Tuần)
 
-* **Sprint 1 (Tuần 1):** Dựng Lab, cấu hình Telemetry/Sysmon, chuẩn bị công cụ Red Team, chốt Test Matrix → [sprints/sprint-1-lab-and-baseline.md](sprints/sprint-1-lab-and-baseline.md)
-* **Sprint 2 (Tuần 2):** Chạy tấn công Vòng 1 (Baseline), phân tích Gap, viết Custom Wazuh/Suricata Rules, test TP/FP/BP → [sprints/sprint-2-attack-and-detection.md](sprints/sprint-2-attack-and-detection.md)
-* **Sprint 3 (Tuần 3):** Re-test Vòng 2, xuất Coverage Matrix (Before vs After), hoàn thiện báo cáo & diễn tập demo → [sprints/sprint-3-matrix-and-report.md](sprints/sprint-3-matrix-and-report.md)
+* **Sprint 1 (Tuần 1):** Dựng Lab & Telemetry, chuẩn bị công cụ Red Team, chốt Test Matrix → [sprints/sprint-1-lab-and-baseline.md](sprints/sprint-1-lab-and-baseline.md)
+* **Sprint 2 (Tuần 2):** Chạy tấn công Vòng 1 (Baseline), tìm Gap, Person 01 viết Custom Rules & test FP → [sprints/sprint-2-attack-and-detection.md](sprints/sprint-2-attack-and-detection.md)
+* **Sprint 3 (Tuần 3):** Bật SOAR Active Response, Re-test Vòng 2, xuất Coverage Matrix (Before vs After), hoàn thiện báo cáo & demo → [sprints/sprint-3-matrix-and-report.md](sprints/sprint-3-matrix-and-report.md)
 
 Bảng theo dõi tổng hợp: [sprints/SPRINT_BOARD.md](sprints/SPRINT_BOARD.md)
 
@@ -55,18 +55,8 @@ Bảng theo dõi tổng hợp: [sprints/SPRINT_BOARD.md](sprints/SPRINT_BOARD.md
 
 ## 5. Quy tắc Git cho Nhóm 5 Người (Tránh Conflict)
 
-1. **Không push thẳng lên `main`.** Mỗi người làm việc trên nhánh riêng theo tên vai trò/sprint:
-   * `feat/01-infra-sprint1`
-   * `feat/02-red1-sprint1`
-   * `feat/03-red2-sprint1`
-   * `feat/04-blue-sprint2`
-   * `feat/05-purple-sprint3`
-2. **Luôn kéo code mới nhất trước khi làm:**
-   ```bash
-   git checkout main
-   git pull origin main
-   git checkout -b feat/<ten-nhanh>
-   ```
-3. **Mỗi thành viên chỉ sửa trong thư mục `members/<ten-minh>/`** và các thư mục đầu ra được giao (`detection-rules/` cho người 04, `coverage-matrix/` + `docs/` cho người 05).
-4. Làm xong thì push nhánh lên GitHub và tạo **Pull Request (PR)** để Purple Lead (05) hoặc cả nhóm review rồi merge vào `main`.
+1. **Không push thẳng lên `main`.** Mỗi người làm việc trên nhánh riêng theo vai trò/sprint (`feat/01-blue-sprint1`, `feat/02-red1-sprint1`, ...).
+2. **Luôn kéo code mới nhất trước khi làm:** `git checkout main && git pull origin main && git checkout -b feat/<ten-nhanh>`
+3. **Mỗi thành viên chỉ sửa trong thư mục `members/<ten-minh>/`** và các thư mục đầu ra được giao.
+4. Push nhánh lên GitHub → tạo **Pull Request (PR)** → review rồi merge vào `main`.
 5. **Tuyệt đối không push file VM (`.ova`, `.vmdk`), `.pcap` nặng hay khóa bí mật.**

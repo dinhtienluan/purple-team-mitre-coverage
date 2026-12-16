@@ -1,43 +1,34 @@
 # Sprint 1: Dựng Lab, Telemetry & Test Plan (Tuần 1)
 
-## Mục tiêu Sprint 1 (Definition of Done)
-Cuối Tuần 1, cả nhóm phải đạt được trạng thái **"Sẵn sàng khai hỏa"**:
-1. Wazuh SIEM nhận được log từ cả **Windows Victim** (Sysmon + Event 4104) và **Linux Web/Mail Victim**.
-2. Suricata nhìn thấy traffic giữa **Kali** và các máy **Victim**.
-3. Tất cả 7 kịch bản `TS-01 .. TS-07` đã được test thử riêng lẻ ở mức kỹ thuật (chưa cần chấm điểm).
-4. File `scenarios/TEST_MATRIX.md` đã được chốt 100%.
+## Mục tiêu Sprint 1 (Gate 1 — Smoke Test Pass)
+1. **Person 01 (Bạn):** Wazuh Server chạy ổn định, mở Dashboard thành công.
+2. **Person 02 & 03:** Máy Windows Victim (Sysmon + PS 4104) và Linux Victim (DVWA + MailHog + Suricata) kết nối Agent về Wazuh của 01 ở trạng thái `Active`.
+3. Tất cả 7 kịch bản `TS-01 .. TS-07` được test thử riêng lẻ ở mức kỹ thuật.
+4. **Person 04 & 05:** Chốt `TEST_MATRIX.md` và bảng chấm điểm Baseline.
 
 ---
 
 ## Phân công chi tiết Sprint 1
 
-### 01 - Infra & Telemetry Lead
-- [ ] Dựng VM/Docker cho **Wazuh Server** (Manager + Indexer + Dashboard).
-- [ ] Cài **Wazuh Agent** trên Windows Victim và cấu hình **Sysmon** (SwiftOnSecurity hoặc Olaf Hartong config), đảm bảo bật các Event ID: `1, 3, 17, 18, 22`.
-- [ ] Bật **Windows PowerShell Script Block Logging (Event ID 4104)** qua Group Policy / Registry.
-- [ ] Dựng container **DVWA / PHP Web** + **MailHog** (SMTP port `1025`, Web UI `8025`) và cài **Wazuh Agent** + theo dõi `/var/log/nginx|apache2/access.log`.
-- [ ] Cài **Suricata** ở interface mạng nội bộ của lab và cấu hình đẩy `eve.json` về Wazuh.
-- [ ] **Smoke Test:** Tạo thử 1 file/chạy `whoami` trên Victim và xác nhận log hiện lên Wazuh Dashboard trong vòng < 30 giây.
+### Person 01 — Blue Team, Wazuh SIEM & SOAR Lead *(Bạn)*
+- [ ] Dựng **Wazuh Server** (Manager + Indexer + Dashboard) bằng Docker Single-node.
+- [ ] Cung cấp IP Wazuh Server + hướng dẫn kết nối Agent cho `02` và `03`.
+- [ ] **Smoke Test cùng 02, 03:** Xác nhận nhận đủ log Sysmon (`1, 3, 17, 18, 22`), PowerShell `4104`, Web/FIM và Suricata `eve.json` trên Wazuh Discover.
+- [ ] Nghiên cứu trước cú pháp `local_rules.xml`, `wazuh-logtest` và `<active-response>` (chưa sửa rule mặc định để giữ nguyên hiện trạng Baseline cho Vòng 1).
 
-### 02 - Red Team 1 (Endpoint & Framework C2)
-- [ ] Cài **GoPhish** trên Kali, cấu hình Sending Profile trỏ về **MailHog** của 01 (`SMTP:1025`).
-- [ ] Tạo 1 email template + 1 landing page giả lập cho `TS-01` (`#1 Credential Phishing`).
-- [ ] Soạn câu lệnh `powershell.exe -EncodedCommand ...` cho `TS-02` (`#174`).
-- [ ] Cài **Sliver C2** server/client trên Kali, generate beacon HTTPS cho Windows (`TS-03`, `#216`).
-- [ ] Chuẩn bị script PowerShell hoặc Atomic Red Team mô phỏng tạo Named Pipe `\\.\pipe\msagent_test` và HTTP beacon cho `TS-04` (`#215-sim`).
+### Person 02 — Red Team 1 + Windows Victim
+- [ ] Dựng máy **Windows 10/11 Victim**: cài Sysmon (`sysmonconfig-export.xml`), bật PowerShell Script Block Logging (`4104`), cài Wazuh Agent trỏ về IP của `01`.
+- [ ] Trên **Kali**: cài GoPhish (trỏ SMTP về MailHog của `03`), Sliver C2 (tạo HTTPS beacon), soạn lệnh PowerShell `-EncodedCommand` (`TS-02`) và script Named Pipe `msagent_*` (`TS-04`).
 
-### 03 - Red Team 2 (Web Shell & Covert C2)
-- [ ] Phối hợp với 01 kiểm tra trang upload/lỗ hổng trên PHP/DVWA để chạy được Web Shell (`TS-05`, `#217`).
-- [ ] Chuẩn bị file PHP shell đơn giản (hoặc Weevely) mô phỏng China Chopper (`<?php @eval($_POST['cmd']);?>`).
-- [ ] Cài và test thử **dnscat2** server trên Kali + client trên Victim (`TS-06`, `#218`).
-- [ ] Tải và test thử **Chisel** (hoặc `socat` + TLS cert tự ký) chạy qua port lạ như `8443`/`4444` (`TS-07`, `#220`).
+### Person 03 — Red Team 2 + Linux Web/Mail Victim
+- [ ] Trên **Ubuntu Victim**: chạy `docker compose -f docker-compose-targets.yml up -d` (lên **DVWA:8080** và **MailHog:1025/8025**).
+- [ ] Cài **Suricata** (`suricata-update`) + **Wazuh Agent** trên Ubuntu Victim trỏ về IP của `01` (đọc `/var/log/suricata/eve.json` và log web).
+- [ ] Trên **Kali**: chuẩn bị PHP Web Shell (`TS-05`), `dnscat2` (`TS-06`), `Chisel` (`TS-07`).
 
-### 04 - Blue Team / Detection Engineer
-- [ ] Đọc kỹ file `SOC Investigation Playbook` cho 6 mục: `#1, #174, #215, #216, #217, #218, #220`.
-- [ ] Liệt kê trước các dấu hiệu cần tìm (**L1 Checks, L2 Checks, Forensics**) vào `members/04-blue-team-detection/triage-notes-template.md`.
-- [ ] Kiểm tra xem Wazuh & Suricata cài sẵn có những rule mặc định nào liên quan đến PowerShell, Web Shell, DNS hay Sliver chưa (chưa sửa gì ở Sprint 1 để giữ đúng hiện trạng Baseline).
+### Person 04 — Purple Playbook & Forensics Analyst
+- [ ] Hoàn thiện `scenarios/TEST_MATRIX.md` và kiểm tra khớp thông số với `01, 02, 03`.
+- [ ] Trích xuất sẵn các cột **L1 Checks, L2 Checks, TP/FP/BP Signals, Containment, Forensics** từ file PDF *SOC Investigation Playbook* vào sổ tay tổng hợp của nhóm.
 
-### 05 - Purple Lead & Coverage Matrix
-- [ ] Rà soát và hoàn thiện bảng `scenarios/TEST_MATRIX.md`.
-- [ ] Chuẩn bị sẵn file CSV chấm điểm `coverage-matrix/round1-baseline.csv`.
-- [ ] Lập lịch buổi chạy **Tấn công Vòng 1 (Baseline)** vào đầu Sprint 2 để cả nhóm ngồi cùng nhau (hoặc share màn hình) ghi timestamp chuẩn.
+### Person 05 — Coverage Matrix & Presentation Lead
+- [ ] Thống nhất thang chấm điểm `0–3` và bảng màu Navigator (`scoring-rubric.md`).
+- [ ] Chuẩn bị `coverage-matrix/round1-baseline.csv` và chốt lịch họp buổi chạy **Vòng 1 (Baseline)**.

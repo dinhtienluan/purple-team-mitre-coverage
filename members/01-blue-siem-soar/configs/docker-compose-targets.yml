@@ -1,0 +1,18 @@
+# Docker Compose cho 2 Target nội bộ: DVWA (TS-05 Web Shell) & MailHog (TS-01 Phishing)
+# Person 03 chạy trên máy Linux Victim: docker compose -f docker-compose-targets.yml up -d
+
+services:
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    container_name: victim-dvwa
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: victim-mailhog
+    ports:
+      - "1025:1025"   # SMTP port (GoPhish gửi email vào đây)
+      - "8025:8025"   # Web UI (mở trình duyệt xem hộp thư đến)
+    restart: unless-stopped
