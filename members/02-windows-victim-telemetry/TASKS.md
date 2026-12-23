@@ -16,7 +16,7 @@
 - [ ] Tạo **Snapshot sạch** (`Windows-Clean-Base`) trên VM để chuẩn bị cho Vòng 1 & Vòng 2.
 
 ## Sprint 2: Hỗ trợ Vòng 1 & Chạy Thao tác Sạch Test False Positive (Tuần 2)
-- [ ] Mở máy Windows Victim cho **Mạnh (`03`)** thực hiện Vòng 1 (`TS-01 .. TS-05`).
+- [ ] Mở máy Windows Victim cho **Mạnh (`03`)** thực hiện Vòng 1 (`TS-01 .. TS-05`) theo đúng hướng dẫn tại [RUNBOOK_5_STEPS.md](../../scenarios/RUNBOOK_5_STEPS.md).
 - [ ] Thực hiện 3–4 thao tác quản trị/người dùng hợp lệ (mở PowerShell gõ `Get-Date`, mở CMD gõ `whoami`, duyệt web HTTPS, kiểm tra Task Scheduler) và ghi mốc giờ vào `benign-activity-log.md` để Luân test **False Positive = 0**.
 
 ## Sprint 3: Revert Snapshot & Xác nhận SOAR ở Vòng 2 (Tuần 3)

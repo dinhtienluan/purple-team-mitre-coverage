@@ -17,7 +17,7 @@ Dự án môn học xây dựng môi trường giả lập tấn công – phòn
 
 ## 2. Kịch bản Tấn công Hợp nhất (5 Bước Liên hoàn trên Windows)
 
-Chi tiết xem tại [scenarios/TEST_MATRIX.md](scenarios/TEST_MATRIX.md).
+Chi tiết ánh xạ xem tại [scenarios/TEST_MATRIX.md](scenarios/TEST_MATRIX.md) — **Lệnh copy-paste chạy 5 bước cho Cường & Mạnh:** [scenarios/RUNBOOK_5_STEPS.md](scenarios/RUNBOOK_5_STEPS.md).
 
 1. **TS-01** (`#174 PowerShell Abuse`) — Chạy lệnh ẩn `-EncodedCommand` (`T1059.001`)
 2. **TS-02** (`#216 Sliver C2`) — HTTPS Beacon kết nối điều khiển về Kali (`T1071.001`, `T1573.002`)

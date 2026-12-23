@@ -1,6 +1,6 @@
 # Bảng Ánh Xạ Kịch Bản Kiểm Thử Sang MITRE ATT&CK — Phương Án B (Test Matrix)
 
-Toàn bộ nhóm thực hiện **1 kịch bản liên hoàn duy nhất gồm 5 bước (`TS-01` → `TS-05`)** trên **Windows Victim**, tham chiếu từ tài liệu `SOC Investigation Playbook`.
+Toàn bộ nhóm thực hiện **1 kịch bản liên hoàn duy nhất gồm 5 bước (`TS-01` → `TS-05`)** trên **Windows Victim**, tham chiếu từ tài liệu `SOC Investigation Playbook`. Hướng dẫn lệnh copy-paste chi tiết xem tại **[RUNBOOK_5_STEPS.md](RUNBOOK_5_STEPS.md)**.
 
 | Test ID | PDF # & Tên bước | Mức độ (PDF) | Tactic (MITRE ATT&CK) | Technique ID & Tên | Hành động của Red Team (03 - Nguyễn Đức Mạnh) | Telemetry / Nguồn log cần có trên Windows (02 - Cường) |
 | :---: | :--- | :---: | :--- | :--- | :--- | :--- |

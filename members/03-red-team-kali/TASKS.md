@@ -8,12 +8,12 @@
 
 ## Sprint 1: Dựng Kali & Chuẩn bị Chuỗi 5 Bước `TS-01 .. TS-05` (Tuần 1)
 - [ ] Dựng máy **Kali Linux**, cài **ZeroTier** nối cùng mạng ảo với Windows Victim của Cường (`02`) và Wazuh của Luân (`01`) theo [ZEROTIER_GUIDE.md](../01-blue-siem-soar/configs/ZEROTIER_GUIDE.md).
-- [ ] Chuẩn bị kịch bản cho đủ 5 bước (không push file `.exe` hay payload nhị phân lên Git):
-  - [ ] **TS-01 (`#174`):** Tạo câu lệnh `powershell.exe -nop -w hidden -EncodedCommand <base64>` để tải/chạy payload từ Kali.
-  - [ ] **TS-02 (`#216`):** Cài **Sliver C2** trên Kali, tạo HTTPS listener và generate file `sliver-implant.exe` (test kết nối session từ Windows Victim về Kali ổn định).
-  - [ ] **TS-03 (`#215-sim`):** Chuẩn bị lệnh PowerShell tạo Named Pipe `\\.\pipe\msagent_demo` + HTTP beacon loop.
-  - [ ] **TS-04 (`Discovery`):** Chuẩn bị bộ lệnh trinh sát chạy trong phiên Sliver C2 (`whoami /all`, `systeminfo`, `ipconfig /all`, `net user`).
-  - [ ] **TS-05 (`#187`):** Chuẩn bị lệnh tạo Scheduled Task bám trụ (`schtasks /create /tn "WindowsUpdater" /tr "..." /sc onlogon`).
+- [ ] Chuẩn bị kịch bản cho đủ 5 bước theo hướng dẫn copy-paste chi tiết tại **[RUNBOOK_5_STEPS.md](../../scenarios/RUNBOOK_5_STEPS.md)** (không push file `.exe` hay payload nhị phân lên Git):
+  - [ ] **TS-01 (`#174`):** Chạy lệnh PowerShell EncodedCommand Base64 vô hại (`Write-Output "PurpleTeam-TS01-Test"`).
+  - [ ] **TS-02 (`#216`):** Cài **Sliver C2** trên Kali, bật `https --lport 8443` và generate beacon `sliver-implant.exe`.
+  - [ ] **TS-03 (`#215-sim`):** Chạy lệnh PowerShell tạo Named Pipe `\\.\pipe\msagent_demo` (tự đóng sau 3s).
+  - [ ] **TS-04 (`Discovery`):** Từ beacon Sliver chạy `whoami`, `ipconfig /all`, `systeminfo`, `net user`.
+  - [ ] **TS-05 (`#187`):** Chạy `schtasks /create /tn "WindowsUpdater" /tr "cmd.exe /c echo PurpleTeam-TS05" /sc onlogon /f`.
 
 ## Sprint 2: Chạy Vòng 1 (Baseline) & Ghi Timeline Chuẩn (Tuần 2)
 - [ ] Chạy tuần tự từ `TS-01` → `TS-05` theo lịch họp nhóm (mỗi bước cách nhau **2 phút**).
