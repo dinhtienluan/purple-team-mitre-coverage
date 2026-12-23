@@ -14,11 +14,11 @@
 - [ ] Cấu hình **SOAR — Wazuh Active Response** cho Windows Agent (sử dụng `netsh` hoặc `route-null` có sẵn trong Wazuh để tự động chặn IP Kali khi nổ Rule C2 `TS-02` hoặc Persistence `TS-05`; nhớ thêm `<white_list>` IP Wazuh/Admin).
 - [ ] Chụp màn hình rõ nét toàn bộ Alert mới ở Vòng 2 (đủ Rule ID, MITRE ID, CommandLine/ParentImage/IP) và cảnh SOAR chặn kết nối C2.
 
-### Person 02 — Nguyễn Đức Mạnh (Windows Victim & Telemetry Lead)
+### Person 02 — Vũ Nhật Cường (Windows Victim & Telemetry Lead)
 - [ ] Revert snapshot máy Windows Victim về trạng thái sạch trước khi chạy Vòng 2.
 - [ ] Kiểm tra trạng thái Windows Firewall sau khi SOAR kích hoạt ở Vòng 2 (chụp ảnh rule chặn IP Kali hoặc log `active-responses.log`).
 
-### Person 03 — Vũ Nhật Cường (Red Team Attacker — Kali)
+### Person 03 — Nguyễn Đức Mạnh (Red Team Attacker — Kali)
 - [ ] Chạy lại đúng 5 bước `TS-01 .. TS-05` ở **Vòng 2**, ghi timeline Vòng 2.
 - [ ] Chụp ảnh màn hình Kali lúc phiên Sliver C2 bị ngắt kết nối ngay sau khi SOAR của Luân kích hoạt.
 

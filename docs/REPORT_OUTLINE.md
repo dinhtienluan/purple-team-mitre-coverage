@@ -5,11 +5,11 @@
 * Giới thiệu phương pháp **Purple Teaming** và khung **MITRE ATT&CK**.
 * Phạm vi kịch bản 5 bước trên Windows Endpoint (`TS-01 .. TS-05`) tham chiếu *SOC Investigation Playbook*.
 
-## Chương 2: Kiến trúc Lab 3 Máy & Telemetry Windows (Person 01 Luân + 02 Mạnh)
+## Chương 2: Kiến trúc Lab 3 Máy & Telemetry Windows (Person 01 Luân + 02 Cường)
 * Sơ đồ mạng Lab 3 máy (Wazuh SIEM Ubuntu VM, Windows 10/11 Victim, Kali Linux Attacker).
 * Cấu hình thu thập log endpoint (Sysmon Event `1, 3, 17, 18`; PowerShell `4104`; Windows Security `4698`).
 
-## Chương 3: Ánh xạ Kịch bản & Thực thi Red Team (Person 04 Phượng + 03 Cường)
+## Chương 3: Ánh xạ Kịch bản & Thực thi Red Team (Person 04 Phượng + 03 Mạnh)
 * Bảng ánh xạ `TEST_MATRIX.md` sang 4 Tactics MITRE ATT&CK (*Execution, Command & Control, Discovery, Persistence*).
 * Quy trình thực thi 2 vòng (Baseline vs Re-test) và thang chấm điểm `0–3`.
 * Chi tiết diễn biến 5 bước tấn công + timestamp thực thi của Red Team.

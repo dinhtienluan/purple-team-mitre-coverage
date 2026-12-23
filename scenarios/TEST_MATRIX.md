@@ -2,7 +2,7 @@
 
 Toàn bộ nhóm thực hiện **1 kịch bản liên hoàn duy nhất gồm 5 bước (`TS-01` → `TS-05`)** trên **Windows Victim**, tham chiếu từ tài liệu `SOC Investigation Playbook`.
 
-| Test ID | PDF # & Tên bước | Mức độ (PDF) | Tactic (MITRE ATT&CK) | Technique ID & Tên | Hành động của Red Team (03 - Vũ Nhật Cường) | Telemetry / Nguồn log cần có trên Windows (02 - Mạnh) |
+| Test ID | PDF # & Tên bước | Mức độ (PDF) | Tactic (MITRE ATT&CK) | Technique ID & Tên | Hành động của Red Team (03 - Nguyễn Đức Mạnh) | Telemetry / Nguồn log cần có trên Windows (02 - Cường) |
 | :---: | :--- | :---: | :--- | :--- | :--- | :--- |
 | **TS-01** | `#174 PowerShell Abuse (Encoded)` | High | Execution (`TA0002`) | `T1059.001` PowerShell | Chạy `powershell.exe -nop -w hidden -EncodedCommand <base64>` | **Sysmon EID 1** (Process Create) + **PowerShell EID 4104** (Script Block) |
 | **TS-02** | `#216 Sliver C2 (HTTPS Beacon)` | Critical | Command & Control (`TA0011`) | `T1071.001` Web Protocols & `T1573.002` Encrypted Channel | Chạy `sliver-implant.exe` kết nối HTTPS Beacon về Kali | **Sysmon EID 1** + **Sysmon EID 3** (Network Connection tới IP Kali) |
@@ -13,6 +13,6 @@ Toàn bộ nhóm thực hiện **1 kịch bản liên hoàn duy nhất gồm 5 b
 ---
 
 ## Quy ước phối hợp khi chạy Test
-1. Đồng bộ đồng hồ giữa Wazuh Server (Luân), Windows Victim (Mạnh) và Kali (Cường) theo múi giờ **`UTC+7`**.
+1. Đồng bộ đồng hồ giữa Wazuh Server (Luân), Windows Victim (Cường) và Kali (Mạnh) theo múi giờ **`UTC+7`**.
 2. Mỗi bước `TS-01 .. TS-05` chạy cách nhau **tối thiểu 2 phút** để log tách bạch rõ ràng trên SIEM.
-3. Cường (`03`) ghi ngay `Start Time` / `End Time` vào file timeline; Luân (`01`) dựa vào khung giờ đó để soi log trên Wazuh Discover.
+3. Mạnh (`03`) ghi ngay `Start Time` / `End Time` vào file timeline; Luân (`01`) dựa vào khung giờ đó để soi log trên Wazuh Discover.

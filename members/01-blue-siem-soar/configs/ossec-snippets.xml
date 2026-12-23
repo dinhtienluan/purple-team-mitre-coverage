@@ -4,7 +4,7 @@
 -->
 
 <!-- ======================================================================
-     PHẦN 1: DÁN VÀO WINDOWS VICTIM AGENT (Person 02 — Nguyễn Đức Mạnh)
+     PHẦN 1: DÁN VÀO WINDOWS VICTIM AGENT (Person 02 — Vũ Nhật Cường)
      Đường dẫn: C:\Program Files (x86)\ossec-agent\ossec.conf (bên trong <ossec_config>)
      Yêu cầu: Đã cài Sysmon & bật PowerShell Script Block Logging (4104)
      ====================================================================== -->

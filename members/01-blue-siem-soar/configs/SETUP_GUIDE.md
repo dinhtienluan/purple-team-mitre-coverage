@@ -9,7 +9,7 @@
 ### Cấu hình máy ảo VirtualBox
 * **RAM tối thiểu:** `6 GB` (`6144 MB`) — khuyên dùng **`8 GB` (`8192 MB`)** để OpenSearch/Wazuh Indexer chạy ổn định.
 * **CPU & Ổ cứng:** `2–4 vCPU`, trống `35–40 GB`.
-* **Mạng:** Chọn **`Bridged Adapter`** (nếu làm chung Wi-Fi/LAN với Mạnh & Cường). Nếu mạng Wi-Fi bị lỗi Bridged hoặc làm online từ xa → dùng `NAT` + cài **ZeroTier/Tailscale** vào trong Ubuntu Server.
+* **Mạng:** Chọn **`Bridged Adapter`** (nếu làm chung Wi-Fi/LAN với Cường & Mạnh). Nếu mạng Wi-Fi bị lỗi Bridged hoặc làm online từ xa → dùng `NAT` + cài **ZeroTier/Tailscale** vào trong Ubuntu Server.
 
 ### Các bước chạy trong Ubuntu Server
 ```bash
@@ -41,9 +41,9 @@ docker compose up -d
 
 ---
 
-## Chặng 2: Hướng dẫn Person 02 (Nguyễn Đức Mạnh) nối Windows Victim về Wazuh
+## Chặng 2: Hướng dẫn Person 02 (Vũ Nhật Cường) nối Windows Victim về Wazuh
 
-Gửi **IP Wazuh Server** của bạn cho **Mạnh (02)** làm trên máy ảo **Windows 10/11 Victim**:
+Gửi **IP Wazuh Server** của bạn cho **Cường (02)** làm trên máy ảo **Windows 10/11 Victim**:
 1. Tải **Sysmon** (Microsoft Sysinternals) và file cấu hình **SwiftOnSecurity** (`sysmonconfig-export.xml`), mở PowerShell quyền **Administrator** chạy:
    ```powershell
    .\Sysmon64.exe -accepteula -i sysmonconfig-export.xml
@@ -55,16 +55,16 @@ Gửi **IP Wazuh Server** của bạn cho **Mạnh (02)** làm trên máy ảo *
      ```cmd
      auditpol /set /subcategory:"Other Object Access Events" /success:enable /failure:enable
      ```
-4. Trên **Wazuh Dashboard** của Luân, vào **Agents → Deploy new agent**, chọn Windows MSI → gửi lệnh cài cho **Mạnh** chạy trên Windows Victim.
-5. **Mạnh** copy **Phần 1** trong [ossec-snippets.xml](ossec-snippets.xml) dán vào cuối khối `<ossec_config>` của `C:\Program Files (x86)\ossec-agent\ossec.conf`, rồi chạy `Restart-Service WazuhSvc`.
+4. Trên **Wazuh Dashboard** của Luân, vào **Agents → Deploy new agent**, chọn Windows MSI → gửi lệnh cài cho **Cường** chạy trên Windows Victim.
+5. **Cường** copy **Phần 1** trong [ossec-snippets.xml](ossec-snippets.xml) dán vào cuối khối `<ossec_config>` của `C:\Program Files (x86)\ossec-agent\ossec.conf`, rồi chạy `Restart-Service WazuhSvc`.
 
 ---
 
 ## Chặng 3: Smoke Test Thông Luồng (Gate 1 — Bắt buộc Pass)
 
-Luân kiểm tra 3 thứ trên Wazuh Dashboard trước khi cho Cường (03) chạy tấn công:
+Luân kiểm tra 3 thứ trên Wazuh Dashboard trước khi cho Mạnh (03) chạy tấn công:
 1. **Endpoints Summary:** Thấy Agent `Windows-Victim` hiện **Active** (màu xanh).
-2. **Test Sysmon & PowerShell 4104:** Nhờ Mạnh mở PowerShell gõ `powershell -c "whoami"` → vào **Discover** tìm `data.win.system.eventID: 1` và `4104` thấy log hiện trong < 30 giây.
+2. **Test Sysmon & PowerShell 4104:** Nhờ Cường mở PowerShell gõ `powershell -c "whoami"` → vào **Discover** tìm `data.win.system.eventID: 1` và `4104` thấy log hiện trong < 30 giây.
 3. **Test Named Pipe & Scheduled Task (tùy chọn nhanh):** Tạo thử 1 task test hoặc kiểm tra Security Event `4698` đã về SIEM.
 
 ---
@@ -88,4 +88,4 @@ Luân kiểm tra 3 thứ trên Wazuh Dashboard trước khi cho Cường (03) ch
 
 1. Trong container Wazuh Manager, mở `/var/ossec/etc/ossec.conf` và tìm các khối `<command>` có sẵn cho Windows (như `win_route-null` hoặc `netsh`).
 2. Thêm IP quản trị/Wazuh vào `<white_list>` và dán đoạn `<active-response>` ở **Phần 2** của [ossec-snippets.xml](ossec-snippets.xml).
-3. Restart Wazuh Manager → khi **Cường (03)** chạy lại Vòng 2, kiểm tra `C:\Program Files (x86)\ossec-agent\active-response\active-responses.log` trên máy Windows của **Mạnh (02)** để thấy SOAR đã tự động chặn kết nối tới Kali!
+3. Restart Wazuh Manager → khi **Mạnh (03)** chạy lại Vòng 2, kiểm tra `C:\Program Files (x86)\ossec-agent\active-response\active-responses.log` trên máy Windows của **Cường (02)** để thấy SOAR đã tự động chặn kết nối tới Kali!

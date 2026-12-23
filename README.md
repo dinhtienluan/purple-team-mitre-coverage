@@ -9,8 +9,8 @@ Dự án môn học xây dựng môi trường giả lập tấn công – phòn
 | Máy | Phụ trách | Công cụ cài đặt | Mục đích |
 | :--- | :--- | :--- | :--- |
 | **1. Wazuh SIEM Server** *(Ubuntu Server VM)* | **01 — Đinh Tiến Luân** | **Wazuh** (Manager + Indexer + Dashboard + Active Response) | Thu thập log tập trung, viết Custom Rules (`local_rules.xml`), bật SOAR & xem MITRE Dashboard |
-| **2. Windows Victim** *(Windows 10/11 VM)* | **02 — Nguyễn Đức Mạnh** | **Sysmon** + **PowerShell Logging (4104)** + **Security Audit (4698)** + **Wazuh Agent** | Máy mục tiêu giả lập bị xâm nhập & gửi telemetry đầy đủ về Wazuh |
-| **3. Attacker Machine** *(Kali Linux VM)* | **03 — Vũ Nhật Cường** | **Sliver C2** (hoặc Reverse Shell) + Script PowerShell/Named Pipe | Thực thi 5 bước tấn công liên hoàn (`TS-01 .. TS-05`) |
+| **2. Windows Victim** *(Windows 10/11 VM)* | **02 — Vũ Nhật Cường** | **Sysmon** + **PowerShell Logging (4104)** + **Security Audit (4698)** + **Wazuh Agent** | Máy mục tiêu giả lập bị xâm nhập & gửi telemetry đầy đủ về Wazuh |
+| **3. Attacker Machine** *(Kali Linux VM)* | **03 — Nguyễn Đức Mạnh** | **Sliver C2** (hoặc Reverse Shell) + Script PowerShell/Named Pipe | Thực thi 5 bước tấn công liên hoàn (`TS-01 .. TS-05`) |
 | **Visualization** *(Web)* | **05 — Vũ Hoàng Anh** | **MITRE ATT&CK Navigator** | Xuất bản đồ nhiệt độ phủ (Before vs After) |
 
 ---
@@ -32,8 +32,8 @@ Chi tiết xem tại [scenarios/TEST_MATRIX.md](scenarios/TEST_MATRIX.md).
 | Person | Họ và tên | Vai trò | Nhiệm vụ cốt lõi | Thư mục làm việc |
 | :---: | :--- | :--- | :--- | :--- |
 | **01** | **Đinh Tiến Luân** | **Blue Team, Wazuh SIEM & SOAR Lead** | Dựng Wazuh SIEM trên Ubuntu VM, soi log Vòng 1, viết toàn bộ Custom Rules (`local_rules.xml`), test FP & bật SOAR Active Response. | `members/01-blue-siem-soar/` & `detection-rules/` |
-| **02** | **Nguyễn Đức Mạnh** | **Windows Victim & Telemetry Lead** | Dựng Windows 10/11 Victim (Sysmon + PS 4104 + 4698 + Wazuh Agent trỏ về Luân), snapshot sạch, chạy thao tác sạch test False Positive. | `members/02-windows-victim-telemetry/` |
-| **03** | **Vũ Nhật Cường** | **Red Team Attacker (Kali)** | Dựng Kali Linux + Sliver C2, thực thi chuỗi 5 bước `TS-01..05` ở Vòng 1 & Vòng 2, ghi timestamp chính xác. | `members/03-red-team-kali/` |
+| **02** | **Vũ Nhật Cường** | **Windows Victim & Telemetry Lead** | Dựng Windows 10/11 Victim (Sysmon + PS 4104 + 4698 + Wazuh Agent trỏ về Luân), snapshot sạch, chạy thao tác sạch test False Positive. | `members/02-windows-victim-telemetry/` |
+| **03** | **Nguyễn Đức Mạnh** | **Red Team Attacker (Kali)** | Dựng Kali Linux + Sliver C2, thực thi chuỗi 5 bước `TS-01..05` ở Vòng 1 & Vòng 2, ghi timestamp chính xác. | `members/03-red-team-kali/` |
 | **04** | **Lương Thị Phượng** | **Purple Playbook & Forensics Analyst** | Quản lý `TEST_MATRIX.md`, điều phối buổi chạy, đối chiếu L1/L2 Checks, TP/FP/BP & Containment theo PDF *SOC Playbook*, viết Chương 3–4 Báo cáo. | `members/04-purple-playbook-forensics/` & `scenarios/` |
 | **05** | **Vũ Hoàng Anh** | **Coverage Matrix & Presentation Lead** | Chấm điểm độ phủ `0–3` Vòng 1 & Vòng 2, xuất 2 Heatmap trên MITRE ATT&CK Navigator, tổng hợp Báo cáo & Slide/Demo. | `members/05-coverage-matrix-report/`, `coverage-matrix/`, `docs/` |
 

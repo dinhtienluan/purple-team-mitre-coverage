@@ -18,5 +18,5 @@
 ## Sprint 3: Chấm điểm Vòng 2, So sánh Before vs After & Hoàn thiện Báo cáo/Slide (Tuần 3)
 - [ ] Nhận kết quả Alert Vòng 2 từ **01 (Luân)**, hoàn thiện `coverage-matrix/round2-improved.csv`.
 - [ ] Xuất `round2-layer.json` & `round2-heatmap.png`, tạo bảng/biểu đồ so sánh **Before vs After**.
-- [ ] Ghép phần viết của **01 (Luân), 02 (Mạnh), 03 (Cường), 04 (Phượng)** thành Báo cáo hoàn chỉnh theo `docs/REPORT_OUTLINE.md`.
+- [ ] Ghép phần viết của **01 (Luân), 02 (Cường), 03 (Mạnh), 04 (Phượng)** thành Báo cáo hoàn chỉnh theo `docs/REPORT_OUTLINE.md`.
 - [ ] Thiết kế Slide thuyết trình và phân công phần nói cho buổi **Demo tổng duyệt 10–15 phút**.

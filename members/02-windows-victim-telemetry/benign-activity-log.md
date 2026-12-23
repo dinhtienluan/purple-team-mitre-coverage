@@ -1,4 +1,4 @@
-# Nhật ký Thao tác Sạch (Test False Positive) — Person 02 (Nguyễn Đức Mạnh)
+# Nhật ký Thao tác Sạch (Test False Positive) — Person 02 (Vũ Nhật Cường)
 
 Dùng ở Sprint 2 để phối hợp với **01 (Đinh Tiến Luân)** chứng minh các Custom Rules mới **không báo động giả (False Positive = 0)** khi người dùng làm việc bình thường.
 

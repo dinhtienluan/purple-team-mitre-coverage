@@ -1,7 +1,7 @@
-# Nhật ký Thực thi Chuỗi Tấn công — Person 03 (Vũ Nhật Cường) — Vòng [1/2]
+# Nhật ký Thực thi Chuỗi Tấn công — Person 03 (Nguyễn Đức Mạnh) — Vòng [1/2]
 
 * **Ngày chạy:** `YYYY-MM-DD` | **Múi giờ đồng bộ:** `UTC+7`
-* **IP Attacker (Kali):** `192.168.x.x` | **IP Windows Victim (Mạnh):** `192.168.x.y`
+* **IP Attacker (Kali):** `192.168.x.x` | **IP Windows Victim (Cường):** `192.168.x.y`
 
 | Test ID | PDF # | Kỹ thuật MITRE | Start Time | End Time | Lệnh / Hành động đã chạy | Kết quả phía Red |
 | :--- | :---: | :---: | :---: | :---: | :--- | :--- |

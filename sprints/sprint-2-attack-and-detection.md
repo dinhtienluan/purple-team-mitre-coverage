@@ -10,8 +10,8 @@
 ## Phân công chi tiết Sprint 2
 
 ### Bước A — Chạy Vòng 1 (Ngày 1–2 của Sprint 2)
-* **Person 03 (Vũ Nhật Cường):** Chạy tuần tự `TS-01` → `TS-05` lên máy Windows Victim của Mạnh (mỗi bước cách nhau 2–3 phút), ghi `Start Time` / `End Time` chuẩn đến giây vào `execution-timeline-r1.md`.
-* **Person 02 (Nguyễn Đức Mạnh):** Giám sát máy Windows Victim ổn định, đồng thời chạy 2–3 thao tác sạch của người dùng/admin bình thường (chạy `Get-Date`, gõ `whoami` từ CMD, tạo task hợp lệ hoặc duyệt web HTTPS) để làm dữ liệu test False Positive.
+* **Person 03 (Nguyễn Đức Mạnh):** Chạy tuần tự `TS-01` → `TS-05` lên máy Windows Victim của Cường (mỗi bước cách nhau 2–3 phút), ghi `Start Time` / `End Time` chuẩn đến giây vào `execution-timeline-r1.md`.
+* **Person 02 (Vũ Nhật Cường):** Giám sát máy Windows Victim ổn định, đồng thời chạy 2–3 thao tác sạch của người dùng/admin bình thường (chạy `Get-Date`, gõ `whoami` từ CMD, tạo task hợp lệ hoặc duyệt web HTTPS) để làm dữ liệu test False Positive.
 * **Person 01 (Đinh Tiến Luân):** Đứng trên Wazuh Dashboard kiểm tra từng mốc giờ: có log thô Sysmon/4104/4698 không, có Alert mặc định nổ không, xuất mẫu log JSON thô của từng bước.
 * **Person 04 (Lương Thị Phượng) & Person 05 (Vũ Hoàng Anh):** Ghi nhận kết quả Vòng 1 vào `round1-baseline.csv`; **05 (Hoàng Anh)** xuất **Heatmap Vòng 1** trên MITRE ATT&CK Navigator và chốt danh sách Gaps giao cho **01 (Luân)**.
 
@@ -19,5 +19,5 @@
 * **Person 01 (Đinh Tiến Luân):**
   - [ ] Viết **5 Custom Wazuh Rules** trong `detection-rules/wazuh/local_rules.xml` cho `TS-01 .. TS-05` (gắn đầy đủ thẻ `<mitre><id>Txxxx</id></mitre>`).
   - [ ] Test khớp rule bằng `/var/ossec/bin/wazuh-logtest` trên Wazuh Manager.
-  - [ ] Chạy thử log thao tác sạch của **02 (Mạnh)** qua rule mới để kiểm chứng **False Positive = 0**.
+  - [ ] Chạy thử log thao tác sạch của **02 (Cường)** qua rule mới để kiểm chứng **False Positive = 0**.
 * **Person 04 (Lương Thị Phượng):** Đối chiếu kết quả điều tra với checklist L1/L2, TP/FP/BP và phương án Containment từ PDF *SOC Investigation Playbook*.

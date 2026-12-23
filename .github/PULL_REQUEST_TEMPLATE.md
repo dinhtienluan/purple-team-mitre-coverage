@@ -1,5 +1,5 @@
 ## Mô tả thay đổi
-- Thành viên (Role): `[01-Đinh Tiến Luân (Blue) / 02-Nguyễn Đức Mạnh (Win Victim) / 03-Vũ Nhật Cường (Red Kali) / 04-Lương Thị Phượng (Playbook) / 05-Vũ Hoàng Anh (Matrix)]`
+- Thành viên (Role): `[01-Đinh Tiến Luân (Blue) / 02-Vũ Nhật Cường (Win Victim) / 03-Nguyễn Đức Mạnh (Red Kali) / 04-Lương Thị Phượng (Playbook) / 05-Vũ Hoàng Anh (Matrix)]`
 - Sprint: `[Sprint 1 / Sprint 2 / Sprint 3]`
 - Bước kiểm thử liên quan (nếu có): `TS-01 .. TS-05`
 

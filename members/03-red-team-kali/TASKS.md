@@ -1,13 +1,13 @@
-# Nhiệm vụ Person 03 — Vũ Nhật Cường: Red Team Attacker (Kali)
+# Nhiệm vụ Person 03 — Nguyễn Đức Mạnh: Red Team Attacker (Kali)
 
-* **Phạm vi chính (Phương án B):** Dựng **Kali Linux**, cài **Sliver C2** và chuẩn bị trọn bộ 5 bước tấn công liên hoàn (`TS-01 .. TS-05`) đánh vào máy Windows Victim của **Mạnh (`02`)**, ghi lại timestamp chính xác ở Vòng 1 & Vòng 2.
+* **Phạm vi chính (Phương án B):** Dựng **Kali Linux**, cài **Sliver C2** và chuẩn bị trọn bộ 5 bước tấn công liên hoàn (`TS-01 .. TS-05`) đánh vào máy Windows Victim của **Cường (`02`)**, ghi lại timestamp chính xác ở Vòng 1 & Vòng 2.
 * **Thư mục sở hữu:** `members/03-red-team-kali/`
 * **Nhánh Git gợi ý:** `feat/03-red-sprint1`, `feat/03-red-sprint2`, `feat/03-red-sprint3`
 
 ---
 
 ## Sprint 1: Dựng Kali & Chuẩn bị Chuỗi 5 Bước `TS-01 .. TS-05` (Tuần 1)
-- [ ] Dựng máy **Kali Linux** nối cùng mạng Lab với Windows Victim của Mạnh (`02`).
+- [ ] Dựng máy **Kali Linux** nối cùng mạng Lab với Windows Victim của Cường (`02`).
 - [ ] Chuẩn bị kịch bản cho đủ 5 bước (không push file `.exe` hay payload nhị phân lên Git):
   - [ ] **TS-01 (`#174`):** Tạo câu lệnh `powershell.exe -nop -w hidden -EncodedCommand <base64>` để tải/chạy payload từ Kali.
   - [ ] **TS-02 (`#216`):** Cài **Sliver C2** trên Kali, tạo HTTPS listener và generate file `sliver-implant.exe` (test kết nối session từ Windows Victim về Kali ổn định).
@@ -20,6 +20,6 @@
 - [ ] Ghi `Start Time` / `End Time` chính xác đến từng giây (múi giờ `UTC+7`) vào `evidence/execution-timeline-r1.md` (dựa theo [execution-timeline-template.md](evidence/execution-timeline-template.md)).
 
 ## Sprint 3: Re-test Vòng 2 & Chụp Bằng chứng Bị SOAR Chặn (Tuần 3)
-- [ ] Đợi **Mạnh (`02`)** revert snapshot sạch máy Windows Victim.
+- [ ] Đợi **Cường (`02`)** revert snapshot sạch máy Windows Victim.
 - [ ] Chạy lại đúng 5 bước `TS-01 .. TS-05` ở Vòng 2, ghi timeline Vòng 2 vào `evidence/execution-timeline-r2.md`.
 - [ ] Chụp màn hình Kali khi phiên Sliver C2 bị đứt kết nối do **SOAR Active Response** của **Luân (`01`)** chặn IP thành công.
