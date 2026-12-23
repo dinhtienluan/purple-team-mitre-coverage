@@ -1,9 +1,9 @@
-# Sprint 1: Dựng Lab, Telemetry & Test Plan (Tuần 1)
+# Sprint 1: Dựng Lab 3 Máy, Telemetry & Test Plan (Tuần 1)
 
 ## Mục tiêu Sprint 1 (Gate 1 — Smoke Test Pass)
-1. **Person 01 (Đinh Tiến Luân):** Wazuh Server chạy ổn định, mở Dashboard thành công.
-2. **Person 02 (Nguyễn Đức Mạnh) & Person 03 (Vũ Nhật Cường):** Máy Windows Victim (Sysmon + PS 4104) và Linux Victim (DVWA + MailHog + Suricata) kết nối Agent về Wazuh của Luân ở trạng thái `Active`.
-3. Tất cả 7 kịch bản `TS-01 .. TS-07` được test thử riêng lẻ ở mức kỹ thuật.
+1. **Person 01 (Đinh Tiến Luân):** Wazuh Server chạy ổn định trên Ubuntu Server VirtualBox, mở Dashboard thành công.
+2. **Person 02 (Nguyễn Đức Mạnh):** Windows 10/11 Victim cài đủ Sysmon, PowerShell 4104, Audit Task 4698 và kết nối Agent về Wazuh của Luân ở trạng thái `Active`.
+3. **Person 03 (Vũ Nhật Cường):** Kali Linux cài Sliver C2 & chuẩn bị sẵn 5 bước tấn công `TS-01 .. TS-05`, test kỹ thuật chạy được.
 4. **Person 04 (Lương Thị Phượng) & Person 05 (Vũ Hoàng Anh):** Chốt `TEST_MATRIX.md` và bảng chấm điểm Baseline.
 
 ---
@@ -11,23 +11,26 @@
 ## Phân công chi tiết Sprint 1
 
 ### Person 01 — Đinh Tiến Luân (Blue Team, Wazuh SIEM & SOAR Lead)
-- [ ] Dựng **Wazuh Server** (Manager + Indexer + Dashboard) bằng Docker Single-node.
-- [ ] Cung cấp IP Wazuh Server + hướng dẫn kết nối Agent cho `02` (Mạnh) và `03` (Cường).
-- [ ] **Smoke Test cùng 02, 03:** Xác nhận nhận đủ log Sysmon (`1, 3, 17, 18, 22`), PowerShell `4104`, Web/FIM và Suricata `eve.json` trên Wazuh Discover.
-- [ ] Nghiên cứu trước cú pháp `local_rules.xml`, `wazuh-logtest` và `<active-response>` (chưa sửa rule mặc định để giữ nguyên hiện trạng Baseline cho Vòng 1).
+- [ ] Dựng **Wazuh Server** (Manager + Indexer + Dashboard) bằng Docker Single-node trên Ubuntu Server VirtualBox.
+- [ ] Gửi IP Wazuh Server + hướng dẫn nối Agent cho **02 (Mạnh)**.
+- [ ] **Smoke Test cùng 02 (Mạnh):** Xác nhận nhận đủ log Sysmon (`1, 3, 17, 18`), PowerShell `4104` và Security `4698` trên Wazuh Discover.
+- [ ] Nghiên cứu trước cú pháp `local_rules.xml`, `wazuh-logtest` và Windows `<active-response>` *(chưa sửa rule mặc định để giữ nguyên hiện trạng Baseline cho Vòng 1)*.
 
-### Person 02 — Nguyễn Đức Mạnh (Red Team 1 + Windows Victim)
-- [ ] Dựng máy **Windows 10/11 Victim**: cài Sysmon (`sysmonconfig-export.xml`), bật PowerShell Script Block Logging (`4104`), cài Wazuh Agent trỏ về IP của `01` (Luân).
-- [ ] Trên **Kali**: cài GoPhish (trỏ SMTP về MailHog của `03` - Cường), Sliver C2 (tạo HTTPS beacon), soạn lệnh PowerShell `-EncodedCommand` (`TS-02`) và script Named Pipe `msagent_*` (`TS-04`).
+### Person 02 — Nguyễn Đức Mạnh (Windows Victim & Telemetry Lead)
+- [ ] Dựng máy **Windows 10/11 Victim** (VM).
+- [ ] Cài **Sysmon** với config SwiftOnSecurity (`sysmonconfig-export.xml`) đảm bảo bật Event ID `1, 3, 17, 18`.
+- [ ] Bật **PowerShell Script Block Logging (`4104`)** và **Audit Scheduled Task Creation (`4698`)** trong Local Security Policy / `gpedit.msc`.
+- [ ] Cài **Wazuh Agent** trỏ về IP của Luân (`01`), dán cấu hình trong `ossec-snippets.xml` vào `ossec.conf` và restart service.
+- [ ] Tạo **Snapshot sạch** cho Windows Victim ngay sau khi Smoke Test thành công.
 
-### Person 03 — Vũ Nhật Cường (Red Team 2 + Linux Web/Mail Victim)
-- [ ] Trên **Ubuntu Victim**: chạy `docker compose -f docker-compose-targets.yml up -d` (lên **DVWA:8080** và **MailHog:1025/8025**).
-- [ ] Cài **Suricata** (`suricata-update`) + **Wazuh Agent** trên Ubuntu Victim trỏ về IP của `01` (Luân) (đọc `/var/log/suricata/eve.json` và log web).
-- [ ] Trên **Kali**: chuẩn bị PHP Web Shell (`TS-05`), `dnscat2` (`TS-06`), `Chisel` (`TS-07`).
+### Person 03 — Vũ Nhật Cường (Red Team Attacker — Kali)
+- [ ] Dựng máy **Kali Linux** nối cùng mạng Lab với Windows Victim của Mạnh (`02`).
+- [ ] Cài **Sliver C2**, tạo HTTPS listener và generate implant `.exe` (hoặc PowerShell reverse shell dự phòng).
+- [ ] Chuẩn bị sẵn câu lệnh cho đủ 5 bước `TS-01 .. TS-05` (Encoded PowerShell, Sliver Beacon, script Named Pipe `msagent_demo`, lệnh Discovery, lệnh `schtasks /create`).
 
 ### Person 04 — Lương Thị Phượng (Purple Playbook & Forensics Analyst)
-- [ ] Hoàn thiện `scenarios/TEST_MATRIX.md` và kiểm tra khớp thông số với `01, 02, 03`.
-- [ ] Trích xuất sẵn các cột **L1 Checks, L2 Checks, TP/FP/BP Signals, Containment, Forensics** từ file PDF *SOC Investigation Playbook* vào sổ tay tổng hợp của nhóm.
+- [ ] Rà soát và chốt `scenarios/TEST_MATRIX.md` cùng `01, 02, 03`.
+- [ ] Trích xuất các mục **L1 Checks, L2 Checks, TP/FP/BP Signals, Containment, Forensics** từ PDF *SOC Investigation Playbook* cho các mã `#174, #215, #216, #179/#187`.
 
 ### Person 05 — Vũ Hoàng Anh (Coverage Matrix & Presentation Lead)
 - [ ] Thống nhất thang chấm điểm `0–3` và bảng màu Navigator (`scoring-rubric.md`).

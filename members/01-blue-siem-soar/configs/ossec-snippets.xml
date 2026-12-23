@@ -1,10 +1,10 @@
 <!--
-  TỔNG HỢP CÁC ĐOẠN CẤU HÌNH WAZUH (OSSEC.CONF) CHO LAB PURPLE TEAMING
+  TỔNG HỢP CÁC ĐOẠN CẤU HÌNH WAZUH (OSSEC.CONF) CHO LAB PURPLE TEAMING — PHƯƠNG ÁN B
   Không chép nguyên file này đè lên ossec.conf; hãy copy từng phần vào đúng máy tương ứng.
 -->
 
 <!-- ======================================================================
-     PHẦN 1: DÁN VÀO WINDOWS VICTIM AGENT (Person 02 - Nguyễn Đức Mạnh)
+     PHẦN 1: DÁN VÀO WINDOWS VICTIM AGENT (Person 02 — Nguyễn Đức Mạnh)
      Đường dẫn: C:\Program Files (x86)\ossec-agent\ossec.conf (bên trong <ossec_config>)
      Yêu cầu: Đã cài Sysmon & bật PowerShell Script Block Logging (4104)
      ====================================================================== -->
@@ -20,36 +20,23 @@
 
 
 <!-- ======================================================================
-     PHẦN 2: DÁN VÀO LINUX VICTIM AGENT (Person 03 - Vũ Nhật Cường: Suricata & Docker DVWA)
-     Đường dẫn: /var/ossec/etc/ossec.conf (bên trong <ossec_config>)
-     ====================================================================== -->
-<localfile>
-  <log_format>json</log_format>
-  <location>/var/log/suricata/eve.json</location>
-</localfile>
-
-<!-- Bật giám sát thay đổi file (FIM) nếu chạy web PHP trực tiếp trên host hoặc mount volume -->
-<syscheck>
-  <directories check_all="yes" realtime="yes">/var/www/html</directories>
-</syscheck>
-
-
-<!-- ======================================================================
-     PHẦN 3: DÁN VÀO WAZUH MANAGER (Person 01 - Đinh Tiến Luân: SOAR ACTIVE RESPONSE)
-     Đường dẫn bên trong container/server Manager: /var/ossec/etc/ossec.conf
-     Lưu ý: Luôn thêm IP máy quản trị / Wazuh vào <white_list> trong <global>
-     để tránh tự khóa nhầm khi thử nghiệm!
+     PHẦN 2: DÁN VÀO WAZUH MANAGER (Person 01 — Đinh Tiến Luân: SPRINT 3 SOAR)
+     Đường dẫn bên trong container Manager: /var/ossec/etc/ossec.conf
+     LƯU Ý QUAN TRỌNG:
+     1. Kiểm tra trước tên <command> dành cho Windows đang có sẵn trong ossec.conf
+        của container (thường là `win_route-null` hoặc `netsh`).
+     2. Luôn thêm IP Wazuh Server / máy thật vào <white_list> để tránh tự khóa.
      ====================================================================== -->
 <!--
 <global>
   <white_list>127.0.0.1</white_list>
-  <white_list>192.168.x.10</white_list>   <== Đổi thành IP máy thật/Wazuh của bạn
+  <white_list>192.168.x.10</white_list>   <== Đổi thành IP máy Wazuh / Admin của bạn
 </global>
 
 <active-response>
-  <command>firewall-drop</command>
-  <location>local</location>
-  <rules_id>100103</rules_id>            <== Tự động chặn IP nguồn khi Rule Web Shell nổ
-  <timeout>120</timeout>                  <== Tự mở khóa sau 120 giây để tiện demo lại
+  <command>win_route-null</command>      <== Kiểm tra tên command thực tế trong ossec.conf (win_route-null hoặc netsh)
+  <location>local</location>             <== Thực thi ngay trên máy Windows Victim phát sinh cảnh báo
+  <rules_id>100102,100105</rules_id>     <== Chặn IP nguồn/đích khi nổ Rule C2 (100102) hoặc Task Persistence (100105)
+  <timeout>120</timeout>                 <== Tự mở lại sau 120 giây để tiện demo lại
 </active-response>
 -->

@@ -1,99 +1,91 @@
-# Hướng Dẫn Tự Tay Dựng Wazuh SIEM, Telemetry & SOAR (Person 01 — Đinh Tiến Luân)
+# Hướng Dẫn Tự Tay Dựng Wazuh SIEM, Telemetry Windows & SOAR (Person 01 — Đinh Tiến Luân)
 
-Tài liệu này chia làm 5 chặng nhỏ. Làm xong chặng nào kiểm tra sống ngay chặng đó.
-
----
-
-## Chặng 1: Dựng Wazuh Server (Single-Node Docker) — Bạn tự làm
-
-### Yêu cầu máy ảo Ubuntu Server (22.04 hoặc 24.04)
-* **RAM tối thiểu:** `6 GB` (khuyên dùng `8 GB` để OpenSearch/Wazuh Indexer không bị crash).
-* **Ổ cứng:** `40–50 GB`.
-* **Mạng:** Đặt chế độ **Bridged** (nếu làm cùng mạng LAN) hoặc dùng **NAT Network / ZeroTier** sao cho các máy của **02 (Mạnh)** và **03 (Cường)** ping được tới IP máy này.
-
-### Các bước chạy trên Ubuntu Server
-1. **Cài Docker & Docker Compose** (nếu chưa có), kiểm tra bằng `docker compose version`.
-2. **Tăng `vm.max_map_count` (bắt buộc cho Wazuh Indexer):**
-   ```bash
-   sudo sysctl -w vm.max_map_count=262144
-   echo "vm.max_map_count=262144" | sudo tee -a /etc/sysctl.conf
-   ```
-3. **Clone repo chính thức của Wazuh** (kiểm tra tag mới nhất ổn định dòng 4.x trên GitHub `wazuh/wazuh-docker`):
-   ```bash
-   git clone https://github.com/wazuh/wazuh-docker.git
-   cd wazuh-docker
-   git tag | grep "^v4\." | sort -V | tail -n 5
-   # Chọn tag ổn định mới nhất (VD: git checkout v4.x.y)
-   cd single-node
-   ```
-4. **Tạo chứng chỉ SSL nội bộ và khởi chạy:**
-   ```bash
-   docker compose -f generate-indexer-certs.yml run --rm generator
-   docker compose up -d
-   ```
-5. **Kiểm tra:** Đợi 2–3 phút cho các container lên hết (`docker compose ps`), rồi mở trình duyệt vào `https://<IP_Wazuh>` (tài khoản mặc định trong `docker-compose.yml` thường là `admin` / `SecretPassword` — nhớ kiểm tra trong file đó).
-   * ✅ **Đạt chặng 1:** Đăng nhập thành công vào giao diện **Wazuh Dashboard**.
+Áp dụng cho **Phương án B (3 máy: Wazuh Ubuntu VM + Windows Victim + Kali Attacker)**. Làm xong chặng nào kiểm tra sống ngay chặng đó.
 
 ---
 
-## Chặng 2: Hướng dẫn Person 02 (Nguyễn Đức Mạnh) & Person 03 (Vũ Nhật Cường) nối Agent về Wazuh của bạn
+## Chặng 1: Dựng Wazuh Server (Ubuntu Server VirtualBox) — Luân (01) tự làm
 
-Gửi **IP Wazuh Server** của bạn cho **02 (Mạnh)** và **03 (Cường)**, kèm hướng dẫn nhanh:
+### Cấu hình máy ảo VirtualBox
+* **RAM tối thiểu:** `6 GB` (`6144 MB`) — khuyên dùng **`8 GB` (`8192 MB`)** để OpenSearch/Wazuh Indexer chạy ổn định.
+* **CPU & Ổ cứng:** `2–4 vCPU`, trống `35–40 GB`.
+* **Mạng:** Chọn **`Bridged Adapter`** (nếu làm chung Wi-Fi/LAN với Mạnh & Cường). Nếu mạng Wi-Fi bị lỗi Bridged hoặc làm online từ xa → dùng `NAT` + cài **ZeroTier/Tailscale** vào trong Ubuntu Server.
 
-### Cho Person 02 — Nguyễn Đức Mạnh (Windows 10/11 Victim)
-1. Tải **Sysmon** (Sysinternals) và file config **SwiftOnSecurity** (`sysmonconfig-export.xml`), chạy PowerShell **Administrator**:
+### Các bước chạy trong Ubuntu Server
+```bash
+# 1. Cài curl, git và Docker + Docker Compose v2
+sudo apt update && sudo apt install -y curl git ca-certificates
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER
+newgrp docker
+docker compose version
+
+# 2. Tăng vm.max_map_count (bắt buộc cho Wazuh Indexer)
+sudo sysctl -w vm.max_map_count=262144
+echo "vm.max_map_count=262144" | sudo tee -a /etc/sysctl.conf
+
+# 3. Clone wazuh-docker & checkout tag v4 ổn định mới nhất
+git clone https://github.com/wazuh/wazuh-docker.git
+cd wazuh-docker
+git tag | grep "^v4\." | sort -V | tail -n 5
+# Chạy checkout theo tag mới nhất vừa hiện ra ở trên, ví dụ: git checkout <TAG_MOI_NHAT>
+cd single-node
+
+# 4. Tạo chứng chỉ SSL & chạy Wazuh
+docker compose -f generate-indexer-certs.yml run --rm generator
+docker compose up -d
+```
+* Nếu bật UFW (`sudo ufw status` là active), mở các port: `22/tcp`, `443/tcp`, `1514/tcp`, `1515/tcp`.
+* Đợi 2–3 phút kiểm tra `docker compose ps` thấy cả 3 container `Up`, rồi trên Windows 11 mở trình duyệt vào `https://<IP_Ubuntu_Server>` (tài khoản mặc định xem trong `docker-compose.yml`, thường là `admin` / `SecretPassword`).
+* **Mẹo:** Đăng nhập xong hãy chụp ngay **1 Snapshot VirtualBox** tên `Wazuh-Clean-Base`.
+
+---
+
+## Chặng 2: Hướng dẫn Person 02 (Nguyễn Đức Mạnh) nối Windows Victim về Wazuh
+
+Gửi **IP Wazuh Server** của bạn cho **Mạnh (02)** làm trên máy ảo **Windows 10/11 Victim**:
+1. Tải **Sysmon** (Microsoft Sysinternals) và file cấu hình **SwiftOnSecurity** (`sysmonconfig-export.xml`), mở PowerShell quyền **Administrator** chạy:
    ```powershell
    .\Sysmon64.exe -accepteula -i sysmonconfig-export.xml
    ```
 2. Bật **PowerShell Script Block Logging (Event ID 4104)**:
    * Mở `gpedit.msc` → *Computer Configuration → Administrative Templates → Windows Components → Windows PowerShell* → bật **Turn on PowerShell Script Block Logging**.
-3. Trên Wazuh Dashboard của bạn, vào **Agents → Deploy new agent**, chọn Windows MSI → gửi lệnh cài cho **Mạnh** chạy trên Windows Victim.
-4. **Mạnh** copy **Phần 1** trong [ossec-snippets.xml](ossec-snippets.xml) dán vào cuối khối `<ossec_config>` của `C:\Program Files (x86)\ossec-agent\ossec.conf`, rồi chạy `Restart-Service WazuhSvc`.
-
-### Cho Person 03 — Vũ Nhật Cường (Ubuntu Victim: DVWA + MailHog + Suricata)
-1. Chạy DVWA + MailHog bằng file [docker-compose-targets.yml](docker-compose-targets.yml):
-   ```bash
-   docker compose -f docker-compose-targets.yml up -d
-   ```
-2. Cài Suricata và cập nhật rule mặc định:
-   ```bash
-   sudo apt update && sudo apt install -y suricata
-   sudo suricata-update
-   # Kiểm tra interface mạng đúng trong /etc/suricata/suricata.yaml (mục af-packet) rồi bật:
-   sudo systemctl enable --now suricata
-   ```
-3. Cài **Wazuh Agent** (theo hướng dẫn từ **Deploy new agent** trên Dashboard) + dán **Phần 2** trong [ossec-snippets.xml](ossec-snippets.xml) vào `/var/ossec/etc/ossec.conf` → `sudo systemctl restart wazuh-agent`.
+3. Bật **Audit Scheduled Task Creation (Event ID 4698)**:
+   * Mở Command Prompt (Administrator) chạy:
+     ```cmd
+     auditpol /set /subcategory:"Other Object Access Events" /success:enable /failure:enable
+     ```
+4. Trên **Wazuh Dashboard** của Luân, vào **Agents → Deploy new agent**, chọn Windows MSI → gửi lệnh cài cho **Mạnh** chạy trên Windows Victim.
+5. **Mạnh** copy **Phần 1** trong [ossec-snippets.xml](ossec-snippets.xml) dán vào cuối khối `<ossec_config>` của `C:\Program Files (x86)\ossec-agent\ossec.conf`, rồi chạy `Restart-Service WazuhSvc`.
 
 ---
 
 ## Chặng 3: Smoke Test Thông Luồng (Gate 1 — Bắt buộc Pass)
 
-Bạn kiểm tra 3 thứ trên Wazuh Dashboard:
-1. **Endpoints Summary:** Thấy cả 2 Agent (`Windows-Victim`, `Linux-Victim`) hiện **Active** (xanh).
-2. **Test Endpoint Windows:** Nhờ **02 (Mạnh)** mở PowerShell gõ `whoami` → vào **Discover** tìm `data.win.system.eventID: 1` và `4104` thấy log hiện lên trong < 30 giây.
-3. **Test Mạng/Web:** Nhờ **03 (Cường)** thử `curl http://<IP_Linux>:8080` → thấy log Suricata hoặc log hệ thống đổ về Wazuh Discover.
+Luân kiểm tra 3 thứ trên Wazuh Dashboard trước khi cho Cường (03) chạy tấn công:
+1. **Endpoints Summary:** Thấy Agent `Windows-Victim` hiện **Active** (màu xanh).
+2. **Test Sysmon & PowerShell 4104:** Nhờ Mạnh mở PowerShell gõ `powershell -c "whoami"` → vào **Discover** tìm `data.win.system.eventID: 1` và `4104` thấy log hiện trong < 30 giây.
+3. **Test Named Pipe & Scheduled Task (tùy chọn nhanh):** Tạo thử 1 task test hoặc kiểm tra Security Event `4698` đã về SIEM.
 
 ---
 
 ## Chặng 4: Cách Viết & Test Custom Rules trên Wazuh (Sprint 2)
 
-1. Khi có mẫu log thô của Vòng 1, mở shell vào container Wazuh Manager:
+1. Mở shell vào container Wazuh Manager:
    ```bash
    docker exec -it single-node-wazuh.manager-1 bash
    ```
-2. Sửa file `/var/ossec/etc/rules/local_rules.xml` (tham khảo mẫu tại `detection-rules/wazuh/local_rules_template.xml`).
-3. Dùng công cụ **`/var/ossec/bin/wazuh-logtest`** để dán dòng log JSON/text vào kiểm tra xem có khớp đúng `Rule ID` mới và hiện đúng `MITRE ID` chưa.
-4. Nếu có dùng **Suricata Custom Rules**, kiểm tra cú pháp trước khi chạy bằng `sudo suricata -T -c /etc/suricata/suricata.yaml`.
-5. Khởi động lại Manager để áp dụng rule mới:
+2. Mở/sửa file `/var/ossec/etc/rules/local_rules.xml` dựa theo mẫu tại `detection-rules/wazuh/local_rules_template.xml`.
+3. Chạy **`/var/ossec/bin/wazuh-logtest`** và dán dòng log thô (lấy từ Wazuh Discover ở Vòng 1) vào kiểm tra khớp đúng `Rule ID` (`100101`..`100105`) và `MITRE ID`.
+4. Khởi động lại Wazuh Manager để áp dụng rule mới:
    ```bash
    /var/ossec/bin/wazuh-control restart
    ```
 
 ---
 
-## Chặng 5: Bật SOAR — Wazuh Active Response (Sprint 3)
+## Chặng 5: Bật SOAR — Wazuh Active Response trên Windows (Sprint 3)
 
-Để Wazuh tự động chặn IP máy Kali khi phát hiện tấn công (VD: Rule `100103` Web Shell):
-1. Vào `/var/ossec/etc/ossec.conf` bên trong **Wazuh Manager**, kiểm tra khối `<command>` có tên `firewall-drop` (mặc định Wazuh đã khai báo sẵn).
-2. Thêm IP quản trị/máy thật của bạn vào `<white_list>` và dán đoạn `<active-response>` ở **Phần 3** của [ossec-snippets.xml](ossec-snippets.xml).
-3. Restart Wazuh Manager → khi Red Team chạy Vòng 2 bài `TS-05`, kiểm tra `/var/ossec/logs/active-responses.log` trên Victim Linux và xác nhận máy Kali bị rớt kết nối trong `120` giây!
+1. Trong container Wazuh Manager, mở `/var/ossec/etc/ossec.conf` và tìm các khối `<command>` có sẵn cho Windows (như `win_route-null` hoặc `netsh`).
+2. Thêm IP quản trị/Wazuh vào `<white_list>` và dán đoạn `<active-response>` ở **Phần 2** của [ossec-snippets.xml](ossec-snippets.xml).
+3. Restart Wazuh Manager → khi **Cường (03)** chạy lại Vòng 2, kiểm tra `C:\Program Files (x86)\ossec-agent\active-response\active-responses.log` trên máy Windows của **Mạnh (02)** để thấy SOAR đã tự động chặn kết nối tới Kali!
