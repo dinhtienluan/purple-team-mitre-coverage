@@ -7,7 +7,7 @@
 ---
 
 ## Sprint 1: Dựng Kali & Chuẩn bị Chuỗi 5 Bước `TS-01 .. TS-05` (Tuần 1)
-- [ ] Dựng máy **Kali Linux** nối cùng mạng Lab với Windows Victim của Cường (`02`).
+- [ ] Dựng máy **Kali Linux**, cài **ZeroTier** nối cùng mạng ảo với Windows Victim của Cường (`02`) và Wazuh của Luân (`01`) theo [ZEROTIER_GUIDE.md](../01-blue-siem-soar/configs/ZEROTIER_GUIDE.md).
 - [ ] Chuẩn bị kịch bản cho đủ 5 bước (không push file `.exe` hay payload nhị phân lên Git):
   - [ ] **TS-01 (`#174`):** Tạo câu lệnh `powershell.exe -nop -w hidden -EncodedCommand <base64>` để tải/chạy payload từ Kali.
   - [ ] **TS-02 (`#216`):** Cài **Sliver C2** trên Kali, tạo HTTPS listener và generate file `sliver-implant.exe` (test kết nối session từ Windows Victim về Kali ổn định).

@@ -7,7 +7,7 @@
 ---
 
 ## Sprint 1: Dựng Windows Victim & Nối Agent (Tuần 1)
-- [ ] Tạo máy ảo **Windows 10/11** (khuyên cấp 4GB RAM, đặt mạng cùng dải LAN/ZeroTier với Luân `01` và Mạnh `03`).
+- [ ] Tạo máy ảo **Windows 10/11** (khuyên cấp 4GB RAM, cài **ZeroTier** nối cùng mạng ảo với Luân `01` và Mạnh `03` theo [ZEROTIER_GUIDE.md](../01-blue-siem-soar/configs/ZEROTIER_GUIDE.md)).
 - [ ] Cài **Sysmon** với cấu hình SwiftOnSecurity (`Sysmon64.exe -accepteula -i sysmonconfig-export.xml`).
 - [ ] Bật **PowerShell Script Block Logging (Event ID 4104)** qua `gpedit.msc`.
 - [ ] Bật **Audit Scheduled Task Creation (Event ID 4698)** bằng lệnh Admin: `auditpol /set /subcategory:"Other Object Access Events" /success:enable /failure:enable`.

@@ -9,7 +9,7 @@
 ### Cấu hình máy ảo VirtualBox
 * **RAM tối thiểu:** `6 GB` (`6144 MB`) — khuyên dùng **`8 GB` (`8192 MB`)** để OpenSearch/Wazuh Indexer chạy ổn định.
 * **CPU & Ổ cứng:** `2–4 vCPU`, trống `35–40 GB`.
-* **Mạng:** Chọn **`Bridged Adapter`** (nếu làm chung Wi-Fi/LAN với Cường & Mạnh). Nếu mạng Wi-Fi bị lỗi Bridged hoặc làm online từ xa → dùng `NAT` + cài **ZeroTier/Tailscale** vào trong Ubuntu Server.
+* **Mạng:** Chọn **`NAT`** + cài **ZeroTier** theo hướng dẫn tại [ZEROTIER_GUIDE.md](ZEROTIER_GUIDE.md) *(khuyên dùng vì 3 bạn ở khác mạng Wi-Fi)*. Nếu ngồi chung 1 Wi-Fi/LAN thì có thể chọn `Bridged Adapter`.
 
 ### Các bước chạy trong Ubuntu Server
 ```bash

@@ -41,7 +41,7 @@ Chi tiết xem tại [scenarios/TEST_MATRIX.md](scenarios/TEST_MATRIX.md).
 
 ## 4. Lộ trình Sprint (3 Tuần)
 
-* **Sprint 1 (Tuần 1):** Dựng 3 máy Lab (Wazuh, Windows Victim, Kali), Smoke Test log Sysmon/4104/4698 thông suốt → [sprints/sprint-1-lab-and-baseline.md](sprints/sprint-1-lab-and-baseline.md)
+* **Sprint 1 (Tuần 1):** Dựng 3 máy Lab (Wazuh, Windows Victim, Kali) + nối mạng từ xa bằng [ZeroTier](members/01-blue-siem-soar/configs/ZEROTIER_GUIDE.md), Smoke Test log Sysmon/4104/4698 thông suốt → [sprints/sprint-1-lab-and-baseline.md](sprints/sprint-1-lab-and-baseline.md)
 * **Sprint 2 (Tuần 2):** Chạy chuỗi tấn công Vòng 1 (Baseline), tìm Gap, Luân viết Custom Wazuh Rules & test FP → [sprints/sprint-2-attack-and-detection.md](sprints/sprint-2-attack-and-detection.md)
 * **Sprint 3 (Tuần 3):** Bật SOAR Active Response trên Windows, Re-test Vòng 2, xuất Coverage Matrix (Before vs After), hoàn thiện Báo cáo & Demo → [sprints/sprint-3-matrix-and-report.md](sprints/sprint-3-matrix-and-report.md)
 
