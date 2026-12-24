@@ -1,0 +1,97 @@
+{
+  "name": "Purple Team — Round 2 Improved Coverage (After Custom Rules 100101-100106)",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Improved Wazuh 4.14.12 detection coverage after deploying Custom Rules 100101-100106 on Windows-Victim-Cuong-02 (Avg Score: 3.0/3.0 | High-Fidelity: 100% | FP = 0).",
+  "filters": {
+    "platforms": ["Windows"]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 3,
+      "color": "#2ecc71",
+      "comment": "TS-01 (Score 3/3): Custom Rule 100101 (Level 12) fired at 2026-12-24 17:18:13. FP = 0.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "score": 3,
+      "color": "#2ecc71",
+      "comment": "TS-02 & TS-03 (Score 3/3): Custom Rule 100102 (Level 12, 17:19:33) + Rules 100103 & 100106 (Level 12, 17:34:19). FP = 0.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1573.002",
+      "tactic": "command-and-control",
+      "score": 3,
+      "color": "#2ecc71",
+      "comment": "TS-02 (Score 3/3): Custom Rule 100102 (Level 12) fired at 2026-12-24 17:19:33 on Sliver HTTPS C2 -> 10.115.187.33:8443.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1090.001",
+      "tactic": "command-and-control",
+      "score": 3,
+      "color": "#2ecc71",
+      "comment": "TS-03 (Score 3/3): Defense-in-Depth — BOTH Custom Rule 100103 (Sysmon Lv12) and 100106 (PS 4104 Lv12) fired at 2026-12-24 17:34:19.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "score": 3,
+      "color": "#2ecc71",
+      "comment": "TS-04 (Score 3/3): Custom Rule 100104 (Level 10) fired at 2026-12-24 17:20:43 on C2-spawned discovery; benign CMD whoami/ipconfig had FP = 0.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "persistence",
+      "score": 3,
+      "color": "#2ecc71",
+      "comment": "TS-05 (Score 3/3): Custom Rule 100105 (Level 12) fired at 2026-12-24 16:49:38 on schtasks /create.",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": ["#e74c3c", "#e67e22", "#f1c40f", "#2ecc71"],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "legendItems": [
+    { "label": "Score 0 — No Telemetry / Blind Spot", "color": "#e74c3c" },
+    { "label": "Score 1 — Logged Only (No Alert)", "color": "#e67e22" },
+    { "label": "Score 2 — Generic / Low-Fidelity Alert", "color": "#f1c40f" },
+    { "label": "Score 3 — High-Fidelity Alert (MITRE Mapped)", "color": "#2ecc71" }
+  ],
+  "metadata": [
+    { "name": "Project", "value": "Purple Team MITRE ATT&CK Detection Coverage Matrix" },
+    { "name": "Round", "value": "Round 2 — Improved (Custom Rules 100101-100106)" },
+    { "name": "Average Score", "value": "3.0 / 3.0 (High-Fidelity: 100%, FP = 0)" }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#205b8f"
+}

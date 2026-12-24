@@ -1,0 +1,84 @@
+<!--
+  Wazuh Custom Detection Rules — Deployed & Verified (Sprint 2 & Sprint 3)
+  Author: Person 01 — Đinh Tiến Luân (Blue Team / Wazuh SIEM Lead)
+  Environment: Wazuh 4.14.12 (Ubuntu) + Windows 10 Victim (Sysmon + PS 4104 + Security 4698)
+  Verification Date: 2026-12-24
+  False Positive Check: Passed (FP = 0 on benign PowerShell & CMD admin commands)
+-->
+
+<group name="purple_team,windows_c2,">
+
+  <!-- TS-01 (#174): Encoded or Hidden PowerShell Execution -->
+  <rule id="100101" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)powershell\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(-enc|-encodedcommand|-e\s+[A-Za-z0-9+/=]{20,}|-w\s+hidden|-windowstyle\s+hidden)</field>
+    <description>PurpleTeam [TS-01]: Suspicious Encoded or Hidden PowerShell Execution</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+  <!-- TS-02 (#216): Outbound C2 Connection from User-Writable Binary (Sliver/RAT) -->
+  <rule id="100102" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^3$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)(\\Users\\.*\\(Downloads|Desktop|AppData|Temp)|\\Temp\\).*\.exe$</field>
+    <field name="win.eventdata.initiated">^true$</field>
+    <description>PurpleTeam [TS-02]: Outbound C2 Connection from User-Writable Binary (Sliver/RAT)</description>
+    <mitre>
+      <id>T1071.001</id>
+      <id>T1573.002</id>
+    </mitre>
+  </rule>
+
+  <!-- TS-03 (#215-sim — Layer 1: Sysmon PipeEvent EID 17/18): Cobalt Strike-style Named Pipe -->
+  <rule id="100103" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID" type="pcre2">^(17|18)$</field>
+    <field name="win.eventdata.pipeName" type="pcre2">(?i)\\msagent_[a-zA-Z0-9_-]+</field>
+    <description>PurpleTeam [TS-03]: Cobalt Strike-style Named Pipe Detected (Sysmon)</description>
+    <mitre>
+      <id>T1090.001</id>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+  <!-- TS-04 (Discovery): System Discovery Command Spawned by C2 Implant -->
+  <rule id="100104" level="10">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)(\\Users\\.*\\(Downloads|Desktop|AppData|Temp)|\\Temp\\).*\.exe$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(whoami|systeminfo|ipconfig|net|net1|nltest)\.exe$</field>
+    <description>PurpleTeam [TS-04]: System Discovery Command Spawned by C2 Implant</description>
+    <mitre>
+      <id>T1082</id>
+    </mitre>
+  </rule>
+
+  <!-- TS-05 (#179/#187): Suspicious Scheduled Task Creation via schtasks.exe -->
+  <rule id="100105" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\schtasks\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)/create</field>
+    <description>PurpleTeam [TS-05]: Suspicious Scheduled Task Creation via schtasks.exe</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+  </rule>
+
+  <!-- TS-03 (#215-sim — Layer 2: PowerShell ScriptBlock EID 4104): Defense-in-Depth Named Pipe -->
+  <rule id="100106" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4104$</field>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(NamedPipeServerStream|msagent_)</field>
+    <description>PurpleTeam [TS-03]: Cobalt Strike-style Named Pipe Creation via PowerShell (4104)</description>
+    <mitre>
+      <id>T1090.001</id>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+</group>
