@@ -25,8 +25,8 @@ Tài liệu hướng dẫn **từng lệnh copy-paste** cho **Cường (`02` —
 3. Mở **tab terminal khác** trên Kali để phục vụ file cho Cường tải:
    ```bash
    sudo install -m 644 \
-  /tmp/sliver-implant.exe \
-  "$HOME/serve/sliver-implant.exe"
+   /tmp/sliver-implant.exe \
+   "$HOME/serve/sliver-implant.exe"
 
    cd /tmp && python3 -m http.server 8000
    ```
