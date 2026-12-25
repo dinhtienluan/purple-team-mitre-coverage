@@ -1,0 +1,97 @@
+{
+  "name": "Purple Team — Round 1 Baseline Coverage (Before Custom Rules)",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Baseline Wazuh 4.14.12 default detection coverage for TS-01..TS-05 on Windows-Victim-Cuong-02 (Avg Score: 1.8/3.0 | High-Fidelity: 20%).",
+  "filters": {
+    "platforms": ["Windows"]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 3,
+      "color": "#2ecc71",
+      "comment": "TS-01 (Score 3/3): Detected by default Wazuh Rule 92057 (Level 12) on Encoded PowerShell.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e67e22",
+      "comment": "TS-02 & TS-03 (Score 1/3): Logged only in Sysmon EID 3 / PS 4104. No default Wazuh alert for Sliver C2 HTTPS or Named Pipe.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1573.002",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e67e22",
+      "comment": "TS-02 (Score 1/3): Sliver C2 encrypted HTTPS channel logged in Sysmon EID 3 only (458 raw events), no default alert.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1090.001",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e67e22",
+      "comment": "TS-03 (Score 1/3): Cobalt Strike-style Named Pipe (msagent_demo) logged in raw telemetry only, no default alert.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "score": 2,
+      "color": "#f1c40f",
+      "comment": "TS-04 (Score 2/3): Generic default Rule 92031 (Level 3) triggered; lacks C2 parent-process fidelity.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "persistence",
+      "score": 2,
+      "color": "#f1c40f",
+      "comment": "TS-05 (Score 2/3): Generic default Rule 60228 (Level 4, T1053) triggered on Scheduled Task creation; low priority.",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": ["#e74c3c", "#e67e22", "#f1c40f", "#2ecc71"],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "legendItems": [
+    { "label": "Score 0 — No Telemetry / Blind Spot", "color": "#e74c3c" },
+    { "label": "Score 1 — Logged Only (No Alert)", "color": "#e67e22" },
+    { "label": "Score 2 — Generic / Low-Fidelity Alert", "color": "#f1c40f" },
+    { "label": "Score 3 — High-Fidelity Alert (MITRE Mapped)", "color": "#2ecc71" }
+  ],
+  "metadata": [
+    { "name": "Project", "value": "Purple Team MITRE ATT&CK Detection Coverage Matrix" },
+    { "name": "Round", "value": "Round 1 — Baseline (Default Wazuh 4.14.12)" },
+    { "name": "Average Score", "value": "1.8 / 3.0 (High-Fidelity: 20%)" }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#205b8f"
+}
